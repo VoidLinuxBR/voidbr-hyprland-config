@@ -1,0 +1,239 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-hyprland-shortcuts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-hyprland-shortcuts\n"
+"POT-Creation-Date: 2026-12-13 17:58-0400\n"
+"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: fr <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:16
+msgid "Geral"
+msgstr "Général"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:17
+msgid "Abrir terminal"
+msgstr "Ouvrir le terminal"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:18
+msgid "Abrir lançador de aplicativos"
+msgstr "Ouvrir le lanceur d'applications"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:19
+msgid "Pesquisar aplicativos"
+msgstr "Rechercher des applications"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:20
+msgid "Fechar janela em foco"
+msgstr "Fermer la fenêtre active"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:21
+msgid "Encerrar sessão do Hyprland"
+msgstr "Quitter la session Hyprland"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:22
+msgid "Abrir gerenciador de arquivos"
+msgstr "Ouvrir le gestionnaire de fichiers"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:23
+msgid "Abrir o Firefox"
+msgstr "Ouvrir Firefox"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:24
+msgid "Abrir o Brave"
+msgstr "Ouvrir Brave"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:25
+msgid "Histórico da área de transferência"
+msgstr "Historique du presse-papiers"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:27
+msgid "Foco"
+msgstr "Focus"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:28
+msgid "Mover foco para a esquerda"
+msgstr "Déplacer le focus à gauche"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:29
+msgid "Mover foco para baixo"
+msgstr "Déplacer le focus vers le bas"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:30
+msgid "Mover foco para cima"
+msgstr "Déplacer le focus vers le haut"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:31
+msgid "Mover foco para a direita"
+msgstr "Déplacer le focus à droite"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:33
+msgid "Mover Janelas"
+msgstr "Déplacer les fenêtres"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:34
+msgid "Mover janela para a esquerda"
+msgstr "Déplacer la fenêtre à gauche"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:35
+msgid "Mover janela para baixo"
+msgstr "Déplacer la fenêtre vers le bas"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:36
+msgid "Mover janela para cima"
+msgstr "Déplacer la fenêtre vers le haut"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:37
+msgid "Mover janela para a direita"
+msgstr "Déplacer la fenêtre à droite"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:39
+msgid "Layouts"
+msgstr "Dispositions"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:40
+msgid "Alternar modo pseudo (dwindle)"
+msgstr "Basculer le mode pseudo (dwindle)"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:41
+msgid "Alternar direção da divisão (dwindle)"
+msgstr "Basculer le sens de la division (dwindle)"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:42
+msgid "Maximizar/Restaurar janela"
+msgstr "Agrandir/Restaurer la fenêtre"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:43
+msgid "Tela cheia"
+msgstr "Plein écran"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:45
+msgid "Redimensionar"
+msgstr "Redimensionner"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:46
+msgid "Diminuir largura"
+msgstr "Réduire la largeur"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:47
+msgid "Aumentar largura"
+msgstr "Augmenter la largeur"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:48
+msgid "Diminuir altura"
+msgstr "Réduire la hauteur"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:49
+msgid "Aumentar altura"
+msgstr "Augmenter la hauteur"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:51
+msgid "Área de Trabalho Especial"
+msgstr "Espace de travail spécial"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:52
+msgid "Exibir/Ocultar área de trabalho especial 'magic'"
+msgstr "Afficher/Masquer l'espace de travail spécial 'magic'"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:53
+msgid "Mover janela para a área de trabalho especial 'magic'"
+msgstr "Déplacer la fenêtre vers l'espace de travail spécial 'magic'"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:55
+msgid "Áreas de Trabalho"
+msgstr "Espaces de travail"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:56
+msgid "Alternar para a área de trabalho 1..10"
+msgstr "Aller à l'espace de travail 1..10"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:57
+msgid "Mover janela para a área de trabalho 1..10"
+msgstr "Déplacer la fenêtre vers l'espace de travail 1..10"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:58
+msgid "Ir para a próxima área de trabalho existente"
+msgstr "Aller à l'espace de travail existant suivant"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:59
+msgid "Ir para a área de trabalho existente anterior"
+msgstr "Aller à l'espace de travail existant précédent"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:61
+msgid "Multimídia"
+msgstr "Multimédia"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:62
+msgid "Aumentar volume em 5%"
+msgstr "Augmenter le volume de 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:63
+msgid "Diminuir volume em 5%"
+msgstr "Baisser le volume de 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:64
+msgid "Ativar/Desativar mudo"
+msgstr "Couper/rétablir le son"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:65
+msgid "Ativar/Desativar mudo do microfone"
+msgstr "Couper/Rétablir le micro"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:66
+msgid "Reproduzir/Pausar"
+msgstr "Lecture/pause"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:67
+msgid "Próxima faixa"
+msgstr "Piste suivante"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:68
+msgid "Faixa anterior"
+msgstr "Piste précédente"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:69
+msgid "Aumentar brilho em 5%"
+msgstr "Augmenter la luminosité de 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:70
+msgid "Diminuir brilho em 5%"
+msgstr "Baisser la luminosité de 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:72
+msgid "Mouse"
+msgstr "Souris"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:73
+msgid "Mover janela"
+msgstr "Déplacer la fenêtre"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:74
+msgid "Redimensionar janela"
+msgstr "Redimensionner la fenêtre"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:76
+msgid "VoidBR"
+msgstr "VoidBR"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:77 usr/local/bin/voidbr-hyprland-shortcuts:94 usr/local/bin/voidbr-hyprland-shortcuts:105
+msgid "Atalhos do VoidBR Hyprland"
+msgstr "Raccourcis de VoidBR Hyprland"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:78
+msgid "Ajustes do VoidBR Hyprland (Tweaks)"
+msgstr "Réglages de VoidBR Hyprland (Tweaks)"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:120
+msgid "Pesquisar atalhos..."
+msgstr "Rechercher des raccourcis..."
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:168
+msgid "Fechar"
+msgstr "Fermer"

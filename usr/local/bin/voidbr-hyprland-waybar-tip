@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# ====================================================================
+# VoidBR Hyprland - Dicas (tooltips) traduzidas dos botões da Waybar
+# Created: dom 13 dez 2026 18:11:20 -04
+# Updated: dom 13 dez 2026 18:11:20 -04
+# Version: 1.0.0
+# Uso: voidbr-hyprland-waybar-tip <botao>
+#   botoes: about menu help tweaks wallpaper power
+# No ~/.config/waybar/config:
+#   "exec": "voidbr-hyprland-waybar-tip about", "return-type": "json", "interval": "once"
+# O ícone continua no "format" do módulo; daqui sai só a dica.
+# ====================================================================
+# Tradução (gettext): textos em pt_BR, traduzidos por /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-hyprland-waybar-tip.mo
+export TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN=voidbr-hyprland-waybar-tip
+type -P gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
+# escapa texto para dentro de uma string JSON
+json_esc() { local s="$1"; s="${s//\\/\\\\}"; s="${s//\"/\\\"}"; printf '%s' "$s"; }
+
+nl=$'\n'
+case "${1:-}" in
+about) tip="$(gettext 'Sobre o VoidBR e o sistema')" ;;
+menu) tip="$(gettext 'Aplicativos')" ;;
+help) tip="$(gettext 'Atalhos de teclado do VoidBR')${nl}$(gettext 'Clique ou pressione') Super+F1" ;;
+tweaks) tip="VoidBR Hyprland Tweaks${nl}$(gettext 'Clique ou pressione') Super+Shift+T" ;;
+wallpaper) tip="$(gettext 'Trocar o papel de parede')" ;;
+power) tip="$(gettext 'Bloquear, sair, suspender, reiniciar ou desligar')" ;;
+*)
+	printf '%s voidbr-hyprland-waybar-tip <about|menu|help|tweaks|wallpaper|power>\n' "$(gettext 'Sintaxe:')" >&2
+	exit 1
+	;;
+esac
+
+# "text" não pode ser vazio (a Waybar esconde o módulo); o que aparece
+# na barra é o "format" do módulo, que não usa {}
+tip="$(json_esc "$tip")"
+printf '{"text": "%s", "tooltip": "%s"}\n' "$1" "${tip//$nl/\\n}"

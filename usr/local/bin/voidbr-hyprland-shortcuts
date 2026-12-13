@@ -5,7 +5,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Gdk
 
-APPNAME = "voidbr-shortcuts"
+APPNAME = "voidbr-hyprland-shortcuts"
 LOCALEDIR = "/usr/share/locale"
 
 gettext.bindtextdomain(APPNAME, LOCALEDIR)
@@ -14,11 +14,15 @@ _ = gettext.gettext
 
 SHORTCUTS = [
     (_("Geral"), [
-        ("Super + Q", _("Abrir terminal")),
+        ("Super + Q / Super + Enter", _("Abrir terminal")),
         ("Super + R", _("Abrir lançador de aplicativos")),
+        ("Super + D", _("Pesquisar aplicativos")),
         ("Super + C", _("Fechar janela em foco")),
         ("Super + M", _("Encerrar sessão do Hyprland")),
         ("Super + E", _("Abrir gerenciador de arquivos")),
+        ("Super + W", _("Abrir o Firefox")),
+        ("Super + F", _("Abrir o Brave")),
+        ("Super + V", _("Histórico da área de transferência")),
     ]),
     (_("Foco"), [
         ("Super + Left", _("Mover foco para a esquerda")),
@@ -33,9 +37,16 @@ SHORTCUTS = [
         ("Super + Shift + Right", _("Mover janela para a direita")),
     ]),
     (_("Layouts"), [
-        ("Super + V", _("Alternar modo flutuante")),
         ("Super + P", _("Alternar modo pseudo (dwindle)")),
-        ("Super + J", _("Alternar direção da divisão (dwindle)")),
+        ("Super + J / Super + Alt", _("Alternar direção da divisão (dwindle)")),
+        ("Super + Space", _("Maximizar/Restaurar janela")),
+        ("Super + Shift + Space", _("Tela cheia")),
+    ]),
+    (_("Redimensionar"), [
+        ("Super + Ctrl + Left", _("Diminuir largura")),
+        ("Super + Ctrl + Right", _("Aumentar largura")),
+        ("Super + Ctrl + Up", _("Diminuir altura")),
+        ("Super + Ctrl + Down", _("Aumentar altura")),
     ]),
     (_("Área de Trabalho Especial"), [
         ("Super + S", _("Exibir/Ocultar área de trabalho especial 'magic'")),
@@ -64,6 +75,7 @@ SHORTCUTS = [
     ]),
     (_("VoidBR"), [
         ("Super + F1", _("Atalhos do VoidBR Hyprland")),
+        ("Super + Shift + T", _("Ajustes do VoidBR Hyprland (Tweaks)")),
     ]),
 ]
 
@@ -187,7 +199,7 @@ class Win(Gtk.ApplicationWindow):
 
 class App(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id="org.voidbr.shortcuts")
+        super().__init__(application_id="org.voidbr.shortcuts.hyprland")
 
     def do_activate(self):
         Win(self).present()

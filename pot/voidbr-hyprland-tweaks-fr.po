@@ -1,0 +1,289 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-hyprland-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-hyprland-tweaks\n"
+"POT-Creation-Date: 2026-12-13 17:58-0400\n"
+"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: fr <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:83
+msgid "VoidBR (degradê ciano e verde)"
+msgstr "VoidBR (dégradé cyan et vert)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:85
+msgid "Branco (padrão do Hyprland)"
+msgstr "Blanc (par défaut de Hyprland)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:86
+msgid "Azul Tokyo Night"
+msgstr "Bleu Tokyo Night"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:87
+msgid "Ciano"
+msgstr "Cyan"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:88
+msgid "Verde"
+msgstr "Vert"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:89
+msgid "Lilás"
+msgstr "Lilas"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:90
+msgid "Laranja"
+msgstr "Orange"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:91
+msgid "Vermelho"
+msgstr "Rouge"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:92
+msgid "Espiral (divide a tela ao meio)"
+msgstr "Spirale (divise l'écran en deux)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:93
+msgid "Mestre (uma principal e uma pilha)"
+msgstr "Maître (une principale et une pile)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:94
+msgid "Rolagem (colunas lado a lado)"
+msgstr "Défilement (colonnes côte à côte)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:205
+msgid "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."
+msgstr "-- Généré par VoidBR Hyprland Tweaks. Ne pas modifier : utilisez l'application."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:270
+msgid "espaço entre janelas"
+msgstr "espace entre les fenêtres"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:270
+msgid "espaço até a borda da tela"
+msgstr "espace jusqu'au bord de l'écran"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:271
+msgid "borda"
+msgstr "bordure"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:271
+msgid "cantos"
+msgstr "coins"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:271
+msgid "cor da borda"
+msgstr "couleur de la bordure"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:272
+msgid "layout"
+msgstr "disposition"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:272
+msgid "desfoque"
+msgstr "flou"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:272
+msgid "sombra"
+msgstr "ombre"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:273
+msgid "animações"
+msgstr "animations"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:273
+msgid "rolagem natural"
+msgstr "défilement naturel"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:274
+msgid "toque para clicar"
+msgstr "toucher pour cliquer"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:313
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "Réduire la police (Ctrl -)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:314
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "Taille normale (Ctrl 0)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:315
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "Agrandir la police (Ctrl +)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:323
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ À propos / Crédits"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:349
+msgid "Aparência, touchpad, idioma e tela de login"
+msgstr "Apparence, pavé tactile, langue et écran de connexion"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:357
+msgid "🎨 Aparência"
+msgstr "🎨 Apparence"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:358
+msgid "⌨️ Touchpad"
+msgstr "⌨️ Pavé tactile"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:370
+msgid "🌐 Idioma e região"
+msgstr "🌐 Langue et région"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:374
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr "onglet Langue et région désactivé : %s"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:386
+msgid "🔐 Tela de login"
+msgstr "🔐 Écran de connexion"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:391
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr "onglet Écran de connexion désactivé : %s"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:401
+msgid "🔵 Padrão Hyprland"
+msgstr "🔵 Par défaut de Hyprland"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:404
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ Par défaut de VoidBR"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:407
+msgid "✅ Aplicar"
+msgstr "✅ Appliquer"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:487
+msgid "Janelas"
+msgstr "Fenêtres"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:488
+msgid "Layout"
+msgstr "Disposition"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:489
+msgid "como as janelas novas dividem a área de trabalho"
+msgstr "comment les nouvelles fenêtres se partagent l'espace de travail"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:490
+msgid "Espaço entre janelas"
+msgstr "Espace entre les fenêtres"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:491
+msgid "Espaço até a borda da tela"
+msgstr "Espace jusqu'au bord de l'écran"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:492
+msgid "Moldura"
+msgstr "Cadre"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:493
+msgid "Borda"
+msgstr "Bordure"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:494
+msgid "Cantos arredondados"
+msgstr "Coins arrondis"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:495
+msgid "Cor da borda"
+msgstr "Couleur de la bordure"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:496
+msgid "a borda da janela em foco"
+msgstr "la bordure de la fenêtre active"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:497
+msgid "Efeitos"
+msgstr "Effets"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:498
+msgid "Desfoque"
+msgstr "Flou"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:499
+msgid "atrás de janelas transparentes, da barra e dos menus"
+msgstr "derrière les fenêtres transparentes, la barre et les menus"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:500
+msgid "Sombra nas janelas"
+msgstr "Ombre des fenêtres"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:501
+msgid "Animações"
+msgstr "Animations"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:505
+msgid "Touchpad"
+msgstr "Pavé tactile"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:506
+msgid "Rolagem natural"
+msgstr "Défilement naturel"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:507
+msgid "o conteúdo acompanha o dedo, como no celular"
+msgstr "le contenu suit le doigt, comme sur un téléphone"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:508
+msgid "Toque para clicar"
+msgstr "Toucher pour cliquer"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:509
+msgid "um toque leve no touchpad vale como clique"
+msgstr "un léger toucher sur le pavé tactile vaut un clic"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:510
+msgid "O teclado vem do sistema: troque na aba 🌐 Idioma e região."
+msgstr "Le clavier vient du système : changez-le dans l'onglet 🌐 Langue et région."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:551
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ Réglages actuels chargés."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:560
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ Valeurs par défaut de VoidBR chargées. Cliquez sur ✅ Appliquer."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:564
+msgid "🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."
+msgstr "🔵 Valeurs par défaut de Hyprland chargées. Cliquez sur ✅ Appliquer."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:576
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr " — le reste a été appliqué : %s."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:578
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ Appliqué : %s."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:580
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ Rien n'a changé."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:616
+msgid ""
+"Ajustes do VoidBR no Hyprland:\n"
+"aparência, touchpad,\n"
+"idioma e tela de login."
+msgstr ""
+"Réglages de VoidBR pour Hyprland :\n"
+"apparence, pavé tactile,\n"
+"langue et écran de connexion."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:645
+msgid "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
+msgstr "Usage : voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"

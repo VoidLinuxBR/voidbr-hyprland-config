@@ -11,6 +11,7 @@
   "modules-right": [
     "custom/menu",
     "custom/help",
+    "custom/tweaks",
     "pulseaudio",
     "cpu",
     "memory",
@@ -32,27 +33,46 @@
 
   "custom/menu": {
     "format": " 󰣇 ",
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip menu",
+    "return-type": "json",
+    "interval": "once",
     "tooltip": true,
-    "tooltip-format": "Aplicativos",
     "on-click": "nwggrid"
   },
 
   "custom/help": {
     "format": " 󰘥 ",
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip help",
+    "return-type": "json",
+    "interval": "once",
     "tooltip": true,
-    "tooltip-format": "VoidBR Hyprland Shortcuts\nClique ou pressione Super+F1",
     "on-click": "voidbr-hyprland-shortcuts"
+  },
+
+  "custom/tweaks": {
+    "format": " 󰒓 ",
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip tweaks",
+    "return-type": "json",
+    "interval": "once",
+    "tooltip": true,
+    "on-click": "voidbr-hyprland-tweaks"
   },
 
   "custom/wallpaper": {
     "format": " ",
-    "on-click": "/usr/local/bin/voidbr-change-wallpaper"
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip wallpaper",
+    "return-type": "json",
+    "interval": "once",
+    "tooltip": true,
+    "on-click": "/usr/local/bin/voidbr-hyprland-change-wallpaper --uma"
   },
 
   "custom/about": {
     "format": " VoidBR",
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip about",
+    "return-type": "json",
+    "interval": "once",
     "tooltip": true,
-    "tooltip-format": "Sobre o VoidBR e o sistema",
     "on-click": "hyprsysteminfo"
   },
 
@@ -79,9 +99,9 @@
   },
 
   "clock": {
-    "timezone": "America/Sao_Paulo",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><big>{calendar}</big></tt>",
-    "format-alt": "{:%a %d-%m-%Y}"
+    "format": "{:L%H:%M}",
+    "tooltip-format": "<big>{:L%Y %B}</big>\n<tt><big>{calendar}</big></tt>",
+    "format-alt": "{:L%a %x}"
   },
 
   "cpu": {
@@ -114,6 +134,10 @@
   },
   "custom/power": {
     "format": "⏻",
+    "exec": "/usr/local/bin/voidbr-hyprland-waybar-tip power",
+    "return-type": "json",
+    "interval": "once",
+    "tooltip": true,
     "on-click": "nwg-bar"
   }
 }

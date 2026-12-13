@@ -1,0 +1,43 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-hyprland-waybar-tip package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-hyprland-waybar-tip\n"
+"POT-Creation-Date: 2026-12-13 17:58-0400\n"
+"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:22
+msgid "Sobre o VoidBR e o sistema"
+msgstr "關於 VoidBR 與系統"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:23
+msgid "Aplicativos"
+msgstr "應用程式"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:24
+msgid "Atalhos de teclado do VoidBR"
+msgstr "VoidBR 鍵盤快速鍵"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:24 usr/local/bin/voidbr-hyprland-waybar-tip:25
+msgid "Clique ou pressione"
+msgstr "點擊或按"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:26
+msgid "Trocar o papel de parede"
+msgstr "更換桌布"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:27
+msgid "Bloquear, sair, suspender, reiniciar ou desligar"
+msgstr "鎖定、登出、暫停、重新啟動或關機"
+
+#: usr/local/bin/voidbr-hyprland-waybar-tip:29
+msgid "Sintaxe:"
+msgstr "用法："

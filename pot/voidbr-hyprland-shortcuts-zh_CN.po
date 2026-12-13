@@ -1,0 +1,239 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-hyprland-shortcuts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-hyprland-shortcuts\n"
+"POT-Creation-Date: 2026-12-13 17:58-0400\n"
+"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_CN <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:16
+msgid "Geral"
+msgstr "常规"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:17
+msgid "Abrir terminal"
+msgstr "打开终端"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:18
+msgid "Abrir lançador de aplicativos"
+msgstr "打开应用启动器"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:19
+msgid "Pesquisar aplicativos"
+msgstr "搜索应用程序"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:20
+msgid "Fechar janela em foco"
+msgstr "关闭当前窗口"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:21
+msgid "Encerrar sessão do Hyprland"
+msgstr "退出 Hyprland 会话"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:22
+msgid "Abrir gerenciador de arquivos"
+msgstr "打开文件管理器"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:23
+msgid "Abrir o Firefox"
+msgstr "打开 Firefox"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:24
+msgid "Abrir o Brave"
+msgstr "打开 Brave"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:25
+msgid "Histórico da área de transferência"
+msgstr "剪贴板历史"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:27
+msgid "Foco"
+msgstr "焦点"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:28
+msgid "Mover foco para a esquerda"
+msgstr "焦点左移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:29
+msgid "Mover foco para baixo"
+msgstr "焦点下移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:30
+msgid "Mover foco para cima"
+msgstr "焦点上移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:31
+msgid "Mover foco para a direita"
+msgstr "焦点右移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:33
+msgid "Mover Janelas"
+msgstr "移动窗口"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:34
+msgid "Mover janela para a esquerda"
+msgstr "窗口左移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:35
+msgid "Mover janela para baixo"
+msgstr "窗口下移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:36
+msgid "Mover janela para cima"
+msgstr "窗口上移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:37
+msgid "Mover janela para a direita"
+msgstr "窗口右移"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:39
+msgid "Layouts"
+msgstr "布局"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:40
+msgid "Alternar modo pseudo (dwindle)"
+msgstr "切换伪平铺模式（dwindle）"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:41
+msgid "Alternar direção da divisão (dwindle)"
+msgstr "切换分割方向（dwindle）"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:42
+msgid "Maximizar/Restaurar janela"
+msgstr "最大化/还原窗口"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:43
+msgid "Tela cheia"
+msgstr "全屏"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:45
+msgid "Redimensionar"
+msgstr "调整大小"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:46
+msgid "Diminuir largura"
+msgstr "减小宽度"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:47
+msgid "Aumentar largura"
+msgstr "增加宽度"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:48
+msgid "Diminuir altura"
+msgstr "减小高度"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:49
+msgid "Aumentar altura"
+msgstr "增加高度"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:51
+msgid "Área de Trabalho Especial"
+msgstr "特殊工作区"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:52
+msgid "Exibir/Ocultar área de trabalho especial 'magic'"
+msgstr "显示/隐藏特殊工作区 'magic'"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:53
+msgid "Mover janela para a área de trabalho especial 'magic'"
+msgstr "将窗口移到特殊工作区 'magic'"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:55
+msgid "Áreas de Trabalho"
+msgstr "工作区"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:56
+msgid "Alternar para a área de trabalho 1..10"
+msgstr "切换到工作区 1..10"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:57
+msgid "Mover janela para a área de trabalho 1..10"
+msgstr "将窗口移到工作区 1..10"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:58
+msgid "Ir para a próxima área de trabalho existente"
+msgstr "转到下一个已有工作区"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:59
+msgid "Ir para a área de trabalho existente anterior"
+msgstr "转到上一个已有工作区"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:61
+msgid "Multimídia"
+msgstr "多媒体"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:62
+msgid "Aumentar volume em 5%"
+msgstr "音量增加 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:63
+msgid "Diminuir volume em 5%"
+msgstr "音量降低 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:64
+msgid "Ativar/Desativar mudo"
+msgstr "静音/取消静音"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:65
+msgid "Ativar/Desativar mudo do microfone"
+msgstr "麦克风静音/取消静音"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:66
+msgid "Reproduzir/Pausar"
+msgstr "播放/暂停"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:67
+msgid "Próxima faixa"
+msgstr "下一曲"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:68
+msgid "Faixa anterior"
+msgstr "上一曲"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:69
+msgid "Aumentar brilho em 5%"
+msgstr "亮度增加 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:70
+msgid "Diminuir brilho em 5%"
+msgstr "亮度降低 5%"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:72
+msgid "Mouse"
+msgstr "鼠标"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:73
+msgid "Mover janela"
+msgstr "移动窗口"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:74
+msgid "Redimensionar janela"
+msgstr "调整窗口大小"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:76
+msgid "VoidBR"
+msgstr "VoidBR"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:77 usr/local/bin/voidbr-hyprland-shortcuts:94 usr/local/bin/voidbr-hyprland-shortcuts:105
+msgid "Atalhos do VoidBR Hyprland"
+msgstr "VoidBR Hyprland 快捷键"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:78
+msgid "Ajustes do VoidBR Hyprland (Tweaks)"
+msgstr "VoidBR Hyprland 调整（Tweaks）"
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:120
+msgid "Pesquisar atalhos..."
+msgstr "搜索快捷键..."
+
+#: usr/local/bin/voidbr-hyprland-shortcuts:168
+msgid "Fechar"
+msgstr "关闭"

@@ -15,8 +15,9 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+-- output vazio = vale para qualquer monitor (o nome muda de máquina para máquina)
 hl.monitor({
-    output   = "Virtual-1",
+    output   = "",
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
@@ -55,9 +56,9 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("wl-paste --type image --watch cliphist store")
    hl.exec_cmd("hyprpaper")
    hl.exec_cmd("xdg-user-dirs-update")
--- hl.exec_cmd("sh -c \"for i in 1 2 3 4 5 6 7 8 9 10; do [ -s /etc/epoptes/server.crt ] && break; sleep 1; done; /usr/sbin/epoptes-client\"")
-   hl.exec_cmd("/usr/sbin/epoptes-client")
-   hl.exec_cmd("/usr/local/bin/voidbr-change-wallpaper")
+   -- oferece renomear as pastas (Documentos, Imagens...) quando o idioma muda
+   hl.exec_cmd("xdg-user-dirs-gtk-update")
+   hl.exec_cmd("/usr/local/bin/voidbr-hyprland-change-wallpaper")
 -- hl.exec_cmd(terminal)
 end)
 
@@ -241,12 +242,35 @@ hl.config({
 ---- INPUT ----
 ---------------
 
+-- Teclado: o /etc/rc.conf é a fonte única em todo o VoidBR (XKB_LAYOUT,
+-- XKB_VARIANT, XKB_MODEL e XKB_OPTIONS, gravados pelo voidbr-keyboard). É lido
+-- toda vez que o Hyprland abre ou recarrega; sem XKB_LAYOUT, fica o padrão (us).
+local function voidbr_teclado()
+    local t = { layout = "", variant = "", model = "", options = "" }
+    local f = io.open("/etc/rc.conf", "r")
+    if not f then return t end
+    for linha in f:lines() do
+        local chave, valor = linha:match("^%s*XKB_(%u+)%s*=%s*(.-)%s*$")
+        if chave and t[chave:lower()] ~= nil then
+            valor = valor:gsub("%s+#.*$", "")
+            valor = valor:match('^"(.*)"$') or valor:match("^'(.*)'$") or valor
+            t[chave:lower()] = valor
+        end
+    end
+    f:close()
+    if t.layout == "" then
+        t = { layout = "", variant = "", model = "", options = "" }
+    end
+    return t
+end
+local teclado = voidbr_teclado()
+
 hl.config({
     input = {
-        kb_layout  = "br",
-        kb_variant = "abnt2",
-        kb_model   = "",
-        kb_options = "",
+        kb_layout  = teclado.layout,
+        kb_variant = teclado.variant,
+        kb_model   = teclado.model,
+        kb_options = teclado.options,
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -296,7 +320,9 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + Alt_L", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.fullscreen({ mode = "maximized", action="toggle"}))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.fullscreen({ mode = "fullscreen", action="toggle"}))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wç-copy"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("/usr/local/bin/voidbr-hyprland-shortcuts"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("/usr/local/bin/voidbr-hyprland-tweaks"))
 
 -- Swap Windows
 hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.swap({ direction = "left"}))
@@ -410,3 +436,11 @@ hl.window_rule({
 hl.on("hyprland.shutdown", function()
     hl.dsp.exec_cmd("pkill -x pulseaudio")
 end)
+
+-------------------------
+---- VOIDBR TWEAKS ----
+-------------------------
+
+-- Ajustes feitos no VoidBR Hyprland Tweaks (~/.config/hypr/voidbr-tweaks.lua):
+-- ficam por último para valer por cima do que está acima. Sem o arquivo, nada muda.
+pcall(require, "voidbr-tweaks")

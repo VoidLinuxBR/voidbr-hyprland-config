@@ -1,17 +1,28 @@
 #!/bin/bash
 
+# Uso: voidbr-hyprland-change-wallpaper          troca a cada 60 s (autostart)
+#      voidbr-hyprland-change-wallpaper --uma    troca uma vez só (botão da Waybar)
+
 DIR="/usr/share/backgrounds/voidbr/"
 
-while :; do
-    img=$(find "$DIR" -type f \( \
+sortear() {
+    find "$DIR" -type f \( \
         -iname "*.jpg" -o \
         -iname "*.jpeg" -o \
         -iname "*.png" -o \
         -iname "*.avif" -o \
         -iname "*.heic" -o \
-        -iname "*.webp" \) | shuf -n1)
+        -iname "*.webp" \) | shuf -n1
+}
 
-    hyprctl hyprpaper wallpaper ",$img"
+if [ "${1:-}" = "--uma" ]; then
+    img=$(sortear)
+    [ -n "$img" ] && hyprctl hyprpaper wallpaper ",$img"
+    exit 0
+fi
 
+while :; do
     sleep 60
+    img=$(sortear)
+    [ -n "$img" ] && hyprctl hyprpaper wallpaper ",$img"
 done

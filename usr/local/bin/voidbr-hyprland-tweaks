@@ -1,0 +1,655 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+#   voidbr-hyprland-tweaks
+#   Created: dom 13 dez 2026 18:11:20 -04
+#   Altered: dom 13 dez 2026 18:11:20 -04
+#
+#   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#   Copyright (c) 2026, VoidLinuxBR Team
+#   Assembled By Vilmar Catafesta for the VoidBR project.
+#   All rights reserved.
+#
+#   ChangeLog:
+#   - v1.0 (2026-12-13): Versão inicial — GTK4 + PyGObject, no modelo dos outros
+#     voidbr-*-tweaks. Abas: 🎨 Aparência (espaços, borda, cantos, cor da borda,
+#     layout, desfoque, sombra, animações), ⌨️ Touchpad (rolagem natural, toque
+#     para clicar), 🌐 Idioma e região (voidbr-utils) e 🔐 Tela de login
+#     (voidbr-sddm-themes). Botões "↩️ Padrão VoidBR", "🔵 Padrão Hyprland" e
+#     "✅ Aplicar". Grava só ~/.config/hypr/voidbr-tweaks.lua, que o hyprland.lua
+#     do VoidBR carrega no fim; recarrega com "hyprctl reload" e, se o Hyprland
+#     acusar erro no arquivo, volta como estava. Textos traduzidos (gettext,
+#     domínio voidbr-hyprland-tweaks).
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in the
+#      documentation and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#   IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#   OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#   INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+##############################################################################
+"""
+VoidBR Hyprland Tweaks - ajustes do VoidBR no Hyprland: aparência, touchpad,
+idioma e região do sistema e tela de login, sem abrir arquivo de configuração.
+
+Requer: PyGObject (GTK4) e o Hyprland (hyprctl). As abas "Idioma e região" e
+"Tela de login" vêm de /usr/lib/voidbr (voidbr-utils e voidbr-sddm-themes).
+
+O app só guarda a fonte dele mesmo em ~/.config/voidbr/hyprland-tweaks.json.
+"""
+
+import gettext
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk, Gio, GLib  # noqa: E402
+
+# Tradução (gettext): textos em pt_BR, traduzidos por
+# /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-hyprland-tweaks.mo
+gettext.bindtextdomain("voidbr-hyprland-tweaks", "/usr/share/locale")
+gettext.textdomain("voidbr-hyprland-tweaks")
+_ = gettext.gettext
+
+VERSAO = "1.0"
+APP_ID = "org.voidbr.HyprlandTweaks"
+MODULOS = "/usr/lib/voidbr"
+
+HOME = os.path.expanduser("~")
+CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config")
+PREFS_APP = os.path.join(CONFIG, "voidbr", "hyprland-tweaks.json")
+ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
+
+# cor da borda da janela em foco (Lua do Hyprland)
+CORES = [("voidbr", _("VoidBR (degradê ciano e verde)"),
+          '{ colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 }'),
+         ("hyprland", _("Branco (padrão do Hyprland)"), '"rgba(ffffffff)"'),
+         ("blue", _("Azul Tokyo Night"), '"rgba(7aa2f7ee)"'),
+         ("cyan", _("Ciano"), '"rgba(7dcfffee)"'),
+         ("green", _("Verde"), '"rgba(9ece6aee)"'),
+         ("magenta", _("Lilás"), '"rgba(bb9af7ee)"'),
+         ("orange", _("Laranja"), '"rgba(ff9e64ee)"'),
+         ("red", _("Vermelho"), '"rgba(f7768eee)"')]
+LAYOUTS = [("dwindle", _("Espiral (divide a tela ao meio)")),
+           ("master", _("Mestre (uma principal e uma pilha)")),
+           ("scrolling", _("Rolagem (colunas lado a lado)"))]
+
+CSS = """
+window { background-color: #1e1f29; }
+label { color: #f1f1f1; }
+.titulo-app { font-size: 20px; font-weight: 800; color: #7dd3fc; }
+.subtitulo { color: #a9b1d6; font-size: 12px; }
+.rotulo-campo { font-weight: bold; }
+.dica { color: #8a8fa8; font-size: 11px; }
+.secao { color: #7aa2f7; font-weight: bold; margin-top: 6px; }
+.aviso { color: #e0af68; }
+.conteudo button.botao-verde, .botao-verde { background: linear-gradient(180deg, #34d399, #059669); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-verde:hover, .botao-verde:hover { background: #34d399; }
+.conteudo button.botao-verde:disabled, .botao-verde:disabled { background: #2a4a3f; color: #8a8fa8; }
+.conteudo button.botao-laranja, .botao-laranja { background: linear-gradient(180deg, #fbbf24, #d97706); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-laranja:hover, .botao-laranja:hover { background: #fbbf24; }
+.conteudo button.botao-azul, .botao-azul { background: linear-gradient(180deg, #60a5fa, #2563eb); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-azul:hover, .botao-azul:hover { background: #60a5fa; }
+.caixa-status { background-color: #2a2b3a; border-radius: 10px; padding: 8px; }
+.cabecalho-app { background-color: #1a1b26; color: #f1f1f1; }
+.botao-fonte { font-weight: bold; padding: 2px 10px; min-height: 24px; background: #3b3d52;
+    color: #f1f1f1; border: 1px solid #4b4e66; }
+.botao-fonte label { color: #f1f1f1; }
+.botao-fonte:hover { background: #4b4e66; }
+.botao-fonte:disabled { background: #2a2b3a; }
+notebook > header, notebook > stack, scrolledwindow, viewport { background-color: #24283b; }
+notebook > header tab label { color: #a9b1d6; }
+notebook > header tab:checked label { color: #ffffff; }
+.conteudo button { background: #3b3d52; color: #f1f1f1; border: 1px solid #4b4e66; }
+.conteudo button label { color: #f1f1f1; }
+popover contents, popover arrow { background-color: #2a2b3a; }
+window.dialog button, window.messagedialog button { background: #3b3d52; border: 1px solid #4b4e66; }
+window.dialog button label, window.messagedialog button label { color: #f1f1f1; }
+"""
+
+
+# ---------------------------------------------------------------------------
+#   preferências do próprio app
+# ---------------------------------------------------------------------------
+
+def ler_prefs_app():
+    try:
+        with open(PREFS_APP, encoding="utf-8") as f:
+            dados = json.load(f)
+        return dados if isinstance(dados, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def gravar_prefs_app(**valores):
+    dados = ler_prefs_app()
+    dados.update(valores)
+    os.makedirs(os.path.dirname(PREFS_APP), exist_ok=True)
+    with open(PREFS_APP, "w", encoding="utf-8") as f:
+        json.dump(dados, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+# ---------------------------------------------------------------------------
+#   configuração do Hyprland: o app grava só ~/.config/hypr/voidbr-tweaks.lua,
+#   que o hyprland.lua do VoidBR carrega no fim (require); depois "hyprctl reload"
+# ---------------------------------------------------------------------------
+
+PASTA_HYPR = os.path.join(CONFIG, "hypr")
+ARQ_TWEAKS = os.path.join(PASTA_HYPR, "voidbr-tweaks.lua")
+MARCA = "-- voidbr-tweaks: "  # 1ª linha do arquivo: os valores em JSON, para reler
+
+# Padrão VoidBR: o que o hyprland.lua do skel já traz (sem o voidbr-tweaks.lua)
+PADRAO_VOIDBR = {"gaps_in": 5, "gaps_out": 20, "borda": 2, "cantos": 10,
+                 "cor": "voidbr", "layout": "dwindle", "desfoque": True, "sombra": True,
+                 "animacoes": True, "rolagem_natural": False, "toque_clique": True}
+# Padrão Hyprland: o de fábrica do Hyprland (src/config/values/ConfigValues.cpp)
+PADRAO_HYPRLAND = dict(PADRAO_VOIDBR, borda=1, cantos=0, cor="hyprland")
+
+
+def _ler_arquivo():
+    try:
+        with open(ARQ_TWEAKS, encoding="utf-8") as f:
+            linha = f.readline()
+    except OSError:
+        return {}
+    if linha.startswith(MARCA):
+        try:
+            dados = json.loads(linha[len(MARCA):])
+            return dados if isinstance(dados, dict) else {}
+        except ValueError:
+            pass
+    return {}
+
+
+def valores_atuais():
+    return dict(PADRAO_VOIDBR, **{k: v for k, v in _ler_arquivo().items() if k in PADRAO_VOIDBR})
+
+
+def valores_voidbr():
+    return dict(PADRAO_VOIDBR)
+
+
+def valores_hyprland():
+    return dict(PADRAO_HYPRLAND)
+
+
+def _lua(v):
+    lua_cor = {c: lua for c, _rotulo, lua in CORES}
+    borda_lua = lua_cor.get(v["cor"], lua_cor["voidbr"])
+    b = lambda x: "true" if x else "false"  # noqa: E731
+    return "\n".join([
+        MARCA + json.dumps(v, ensure_ascii=False),
+        _("-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."),
+        "hl.config({",
+        "    general = {",
+        f"        gaps_in = {int(v['gaps_in'])},",
+        f"        gaps_out = {int(v['gaps_out'])},",
+        f"        border_size = {int(v['borda'])},",
+        f"        layout = \"{v['layout']}\",",
+        f"        col = {{ active_border = {borda_lua} }},",
+        "    },",
+        "    decoration = {",
+        f"        rounding = {int(v['cantos'])},",
+        f"        blur = {{ enabled = {b(v['desfoque'])} }},",
+        f"        shadow = {{ enabled = {b(v['sombra'])} }},",
+        "    },",
+        f"    animations = {{ enabled = {b(v['animacoes'])} }},",
+        "    input = {",
+        "        touchpad = {",
+        f"            natural_scroll = {b(v['rolagem_natural'])},",
+        f"            tap_to_click = {b(v['toque_clique'])},",
+        "        },",
+        "    },",
+        "})",
+        ""])
+
+
+def _hyprctl(*args):
+    if not shutil.which("hyprctl") or not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        return None
+    try:
+        p = subprocess.run(["hyprctl", *args], capture_output=True, text=True, timeout=15)
+        return (p.stdout or "").strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def aplicar(v, antes):
+    """Grava só o que mudou. Devolve (feito, erros)."""
+    chaves = [k for k in PADRAO_VOIDBR if v.get(k) != antes.get(k)]
+    if not chaves:
+        return [], []
+    try:
+        anterior = None
+        if os.path.exists(ARQ_TWEAKS):
+            with open(ARQ_TWEAKS, encoding="utf-8") as f:
+                anterior = f.read()
+        if all(v.get(k) == PADRAO_VOIDBR[k] for k in PADRAO_VOIDBR):
+            if os.path.exists(ARQ_TWEAKS):  # Padrão VoidBR = só o hyprland.lua do skel
+                os.remove(ARQ_TWEAKS)
+        else:
+            os.makedirs(PASTA_HYPR, exist_ok=True)
+            with open(ARQ_TWEAKS + ".voidbr", "w", encoding="utf-8") as f:
+                f.write(_lua(v))
+            os.replace(ARQ_TWEAKS + ".voidbr", ARQ_TWEAKS)
+        if _hyprctl("reload") is not None:
+            erros = _hyprctl("configerrors") or ""
+            if "voidbr-tweaks" in erros:  # volta como estava: config com erro
+                if anterior is None:
+                    os.remove(ARQ_TWEAKS)
+                else:
+                    with open(ARQ_TWEAKS, "w", encoding="utf-8") as f:
+                        f.write(anterior)
+                _hyprctl("reload")
+                raise RuntimeError(erros)
+    except (OSError, RuntimeError) as e:
+        return [], [str(e)]
+    nomes = {"gaps_in": _("espaço entre janelas"), "gaps_out": _("espaço até a borda da tela"),
+             "borda": _("borda"), "cantos": _("cantos"), "cor": _("cor da borda"),
+             "layout": _("layout"), "desfoque": _("desfoque"), "sombra": _("sombra"),
+             "animacoes": _("animações"), "rolagem_natural": _("rolagem natural"),
+             "toque_clique": _("toque para clicar")}
+    return [nomes[k] for k in chaves], []
+
+
+def _escolha(dd, opcoes, valor):
+    for i, (v, _r) in enumerate(opcoes):
+        if v == valor:
+            dd.set_selected(i)
+            return
+
+
+# ---------------------------------------------------------------------------
+#   janela
+# ---------------------------------------------------------------------------
+
+class JanelaTweaks(Gtk.ApplicationWindow):
+    def __init__(self, app, aba_inicial=None):
+        super().__init__(application=app, title="VoidBR Hyprland Tweaks")
+        self.set_default_size(740, 680)
+
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS.encode("utf-8"))
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), prov,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.css_fonte = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), self.css_fonte,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        try:
+            self.escala_fonte = min(ESCALA_MAX, max(ESCALA_MIN,
+                                                    float(ler_prefs_app().get("font_scale", 1.0))))
+        except (TypeError, ValueError):
+            self.escala_fonte = 1.0
+
+        # --- cabeçalho: fonte à esquerda, menu à direita ---
+        cab = Gtk.HeaderBar()
+        cab.add_css_class("cabecalho-app")
+        self.set_titlebar(cab)
+        fonte = Gtk.Box()
+        fonte.add_css_class("linked")
+        self.b_menor = Gtk.Button(label="A−", tooltip_text=_("Diminuir a fonte (Ctrl -)"))
+        self.b_escala = Gtk.Button(label="100%", tooltip_text=_("Tamanho normal (Ctrl 0)"))
+        self.b_maior = Gtk.Button(label="A+", tooltip_text=_("Aumentar a fonte (Ctrl +)"))
+        for b, passo in ((self.b_menor, -1), (self.b_escala, 0), (self.b_maior, 1)):
+            b.add_css_class("botao-fonte")
+            b.connect("clicked", lambda _b, p=passo: self.mudar_fonte(p))
+            fonte.append(b)
+        cab.pack_start(fonte)
+
+        menu = Gio.Menu()
+        menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
+        bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
+        bmenu.set_menu_model(menu)
+        cab.pack_end(bmenu)
+        for nome, cb in (("sobre", self.ao_clicar_sobre),
+                         ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
+                         ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
+                         ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
+            acao = Gio.SimpleAction.new(nome, None)
+            acao.connect("activate", cb)
+            self.add_action(acao)
+        app.set_accels_for_action("win.fonte_mais", ["<Control>plus", "<Control>equal",
+                                                     "<Control>KP_Add"])
+        app.set_accels_for_action("win.fonte_menos", ["<Control>minus", "<Control>KP_Subtract"])
+        app.set_accels_for_action("win.fonte_normal", ["<Control>0", "<Control>KP_0"])
+        self.aplicar_fonte()
+
+        caixa = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        caixa.add_css_class("conteudo")
+        for lado in ("top", "bottom", "start", "end"):
+            getattr(caixa, f"set_margin_{lado}")(16)
+        self.set_child(caixa)
+
+        titulo = Gtk.Label(label="🛠️ VoidBR Hyprland Tweaks", xalign=0)
+        titulo.add_css_class("titulo-app")
+        caixa.append(titulo)
+        sub = Gtk.Label(label=_("Aparência, touchpad, idioma e tela de login"), xalign=0)
+        sub.add_css_class("subtitulo")
+        caixa.append(sub)
+
+        self.abas = Gtk.Notebook()
+        self.abas.set_vexpand(True)
+        self.abas.set_scrollable(True)
+        self.indice_aba = {}
+        for chave, rotulo, fabrica in (("aparencia", _("🎨 Aparência"), self._aba_aparencia),
+                                       ("touchpad", _("⌨️ Touchpad"), self._aba_touchpad)):
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            rolagem.set_child(fabrica())
+            self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
+
+        sys.path.insert(0, MODULOS)
+        # aba "Idioma e região": vem do voidbr-utils; cada parte tem o próprio botão
+        try:
+            import voidbr_regiao_aba
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
+            self.indice_aba["regiao"] = self.abas.append_page(
+                rolagem, Gtk.Label(label=_("🌐 Idioma e região")))
+        except ImportError:
+            pass  # sem o voidbr-utils: o app segue sem a aba
+        except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
+            print(_("aba Idioma e região desligada: %s") % erro, file=sys.stderr)
+        # aba "Tela de login": vem do voidbr-sddm-themes; vai junto no ✅ Aplicar
+        self.aba_login = None
+        try:
+            import voidbr_sddm_aba
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            try:
+                self.aba_login = voidbr_sddm_aba.criar_aba(self, com_botao=False)
+            except TypeError:  # voidbr-sddm-themes antigo: a aba vem com o botão próprio
+                self.aba_login = voidbr_sddm_aba.criar_aba(self)
+            rolagem.set_child(self.aba_login)
+            self.indice_aba["login"] = self.abas.append_page(
+                rolagem, Gtk.Label(label=_("🔐 Tela de login")))
+        except ImportError:
+            pass  # sem o voidbr-sddm-themes: o app segue sem a aba
+        except Exception as erro:  # noqa: BLE001
+            self.aba_login = None
+            print(_("aba Tela de login desligada: %s") % erro, file=sys.stderr)
+        caixa.append(self.abas)
+
+        st = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        st.add_css_class("caixa-status")
+        self.label_status = Gtk.Label(label="", xalign=0, wrap=True)
+        st.append(self.label_status)
+        caixa.append(st)
+
+        linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        b_hyprland = Gtk.Button(label=_("🔵 Padrão Hyprland"))
+        b_hyprland.add_css_class("botao-azul")
+        b_hyprland.connect("clicked", self.ao_clicar_hyprland)
+        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"))
+        b_voidbr.add_css_class("botao-laranja")
+        b_voidbr.connect("clicked", self.ao_clicar_voidbr)
+        self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
+        self.b_aplicar.add_css_class("botao-verde")
+        self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        for b in (b_hyprland, b_voidbr, self.b_aplicar):
+            linha.append(b)
+        caixa.append(linha)
+        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        try:
+            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+        except (NameError, AttributeError):
+            pass  # sem a aba, ou voidbr-utils antigo
+
+        self.recarregar()
+        if aba_inicial in self.indice_aba:
+            self.abas.set_current_page(self.indice_aba[aba_inicial])
+
+    # ----- blocos de interface -----
+
+    def _grade(self, titulo=None):
+        g = Gtk.Grid(column_spacing=14, row_spacing=10)
+        for lado in ("top", "bottom", "start", "end"):
+            getattr(g, f"set_margin_{lado}")(14)
+        g._linha = 0
+        if titulo:
+            self._secao(g, titulo)
+        return g
+
+    def _secao(self, g, texto):
+        s = Gtk.Label(label=texto, xalign=0)
+        s.add_css_class("secao")
+        g.attach(s, 0, g._linha, 3, 1)
+        g._linha += 1
+
+    def _rotulo(self, g, texto, dica=None):
+        r = Gtk.Label(label=texto, xalign=0, hexpand=True)
+        r.add_css_class("rotulo-campo")
+        g.attach(r, 0, g._linha, 1, 1)
+        if dica:
+            d = Gtk.Label(label=dica, xalign=0, wrap=True)
+            d.add_css_class("dica")
+            g.attach(d, 0, g._linha + 1, 3, 1)
+
+    def _avanca(self, g, dica):
+        g._linha += 2 if dica else 1
+
+    def _chave(self, g, texto, dica=None):
+        self._rotulo(g, texto, dica)
+        sw = Gtk.Switch(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+        g.attach(sw, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return sw
+
+    def _lista(self, g, texto, opcoes, dica=None):
+        self._rotulo(g, texto, dica)
+        dd = Gtk.DropDown.new_from_strings([r for _v, r in opcoes])
+        dd._opcoes = list(opcoes)
+        g.attach(dd, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return dd
+
+    def _escala(self, g, texto, minimo, maximo, sufixo="", dica=None):
+        self._rotulo(g, texto, dica)
+        esc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimo, maximo, 1)
+        esc.set_size_request(220, -1)
+        esc.set_draw_value(False)
+        val = Gtk.Label(xalign=1, width_chars=6)
+        esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        g.attach(esc, 1, g._linha, 1, 1)
+        g.attach(val, 2, g._linha, 1, 1)
+        self._avanca(g, dica)
+        return esc
+
+    @staticmethod
+    def _valor_dd(dd):
+        i = dd.get_selected()
+        return dd._opcoes[i][0] if 0 <= i < len(dd._opcoes) else None
+
+    # ----- abas -----
+
+    def _aba_aparencia(self):
+        g = self._grade(_("Janelas"))
+        self.w_layout = self._lista(g, _("Layout"), LAYOUTS,
+                                    _("como as janelas novas dividem a área de trabalho"))
+        self.w_gaps_in = self._escala(g, _("Espaço entre janelas"), 0, 30, " px")
+        self.w_gaps_out = self._escala(g, _("Espaço até a borda da tela"), 0, 40, " px")
+        self._secao(g, _("Moldura"))
+        self.w_borda = self._escala(g, _("Borda"), 0, 10, " px")
+        self.w_cantos = self._escala(g, _("Cantos arredondados"), 0, 20, " px")
+        self.w_cor = self._lista(g, _("Cor da borda"), [(c, rot) for c, rot, _lua in CORES],
+                                 _("a borda da janela em foco"))
+        self._secao(g, _("Efeitos"))
+        self.w_desfoque = self._chave(g, _("Desfoque"),
+                                      _("atrás de janelas transparentes, da barra e dos menus"))
+        self.w_sombra = self._chave(g, _("Sombra nas janelas"))
+        self.w_animacoes = self._chave(g, _("Animações"))
+        return g
+
+    def _aba_touchpad(self):
+        g = self._grade(_("Touchpad"))
+        self.w_rolagem = self._chave(g, _("Rolagem natural"),
+                                     _("o conteúdo acompanha o dedo, como no celular"))
+        self.w_toque = self._chave(g, _("Toque para clicar"),
+                                   _("um toque leve no touchpad vale como clique"))
+        aviso = Gtk.Label(label=_("O teclado vem do sistema: troque na aba 🌐 Idioma e região."),
+                          xalign=0, wrap=True)
+        aviso.add_css_class("dica")
+        g.attach(aviso, 0, g._linha, 3, 1)
+        g._linha += 1
+        return g
+
+    # ----- valores na tela -----
+
+    def mostrar(self, v):
+        _escolha(self.w_layout, LAYOUTS, v["layout"])
+        self.w_gaps_in.set_value(v["gaps_in"])
+        self.w_gaps_out.set_value(v["gaps_out"])
+        self.w_borda.set_value(v["borda"])
+        self.w_cantos.set_value(v["cantos"])
+        _escolha(self.w_cor, self.w_cor._opcoes, v["cor"])
+        self.w_desfoque.set_active(v["desfoque"])
+        self.w_sombra.set_active(v["sombra"])
+        self.w_animacoes.set_active(v["animacoes"])
+        self.w_rolagem.set_active(v["rolagem_natural"])
+        self.w_toque.set_active(v["toque_clique"])
+
+    def coletar(self):
+        return {
+            "layout": self._valor_dd(self.w_layout),
+            "gaps_in": int(self.w_gaps_in.get_value()),
+            "gaps_out": int(self.w_gaps_out.get_value()),
+            "borda": int(self.w_borda.get_value()),
+            "cantos": int(self.w_cantos.get_value()),
+            "cor": self._valor_dd(self.w_cor),
+            "desfoque": self.w_desfoque.get_active(),
+            "sombra": self.w_sombra.get_active(),
+            "animacoes": self.w_animacoes.get_active(),
+            "rolagem_natural": self.w_rolagem.get_active(),
+            "toque_clique": self.w_toque.get_active(),
+        }
+
+    def recarregar(self):
+        self.antes = valores_atuais()
+        self.mostrar(self.antes)
+        self.antes = self.coletar()  # já normalizado como a tela mostra
+        self.status(_("✔ Configurações atuais carregadas."))
+
+    def status(self, texto):
+        self.label_status.set_text(texto)
+
+    # ----- botões -----
+
+    def ao_clicar_voidbr(self, *_args):
+        self.mostrar(valores_voidbr())
+        self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
+
+    def ao_clicar_hyprland(self, *_args):
+        self.mostrar(valores_hyprland())
+        self.status(_("🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."))
+
+    def ao_clicar_aplicar(self, *_args):
+        # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
+        pendente = getattr(self.aba_login, "pendente", None)
+        if pendente is not None and pendente():
+            self.aba_login.aplicar()
+        v = self.coletar()
+        feito, erros = aplicar(v, self.antes)
+        self.antes = v
+        if erros:
+            self.status("⚠️ " + "; ".join(erros) +
+                        ((_(" — o resto foi aplicado: %s.") % ", ".join(feito)) if feito else ""))
+        elif feito:
+            self.status(_("✅ Aplicado: %s.") % ", ".join(feito))
+        elif not getattr(self.aba_login, "ocupado", False):
+            self.status(_("ℹ️ Nada mudou."))
+
+    # ----- fonte do app -----
+
+    def aplicar_fonte(self):
+        nome = Gtk.Settings.get_default().props.gtk_font_name or ""
+        m = re.search(r"(\d+(?:\.\d+)?)\s*$", nome)
+        base = float(m.group(1)) if m else 11.0
+        s = self.escala_fonte
+        self.css_fonte.load_from_data((
+            f"window, window * {{ font-size: {base * s:.1f}pt; }}\n"
+            f".titulo-app {{ font-size: {20 * s:.0f}px; }}\n"
+            f".subtitulo {{ font-size: {12 * s:.0f}px; }}\n"
+            f".dica {{ font-size: {11 * s:.0f}px; }}\n").encode("utf-8"))
+        for w in Gtk.Window.list_toplevels():
+            w.queue_resize()
+        self.b_escala.set_label(f"{round(s * 100)}%")
+        self.b_menor.set_sensitive(s > ESCALA_MIN + 0.001)
+        self.b_maior.set_sensitive(s < ESCALA_MAX - 0.001)
+
+    def mudar_fonte(self, passo):
+        nova = 1.0 if passo == 0 else round(self.escala_fonte + 0.1 * passo, 2)
+        nova = min(ESCALA_MAX, max(ESCALA_MIN, nova))
+        if nova == self.escala_fonte and passo:
+            return
+        self.escala_fonte = nova
+        self.aplicar_fonte()
+        try:
+            gravar_prefs_app(font_scale=nova)
+        except OSError:
+            pass
+
+    def ao_clicar_sobre(self, *_args):
+        sobre = Gtk.AboutDialog(transient_for=self, modal=True)
+        sobre.set_program_name("VoidBR Hyprland Tweaks")
+        sobre.set_version(VERSAO)
+        sobre.set_comments(_("Ajustes do VoidBR no Hyprland:\naparência, touchpad,\n"
+                             "idioma e tela de login."))
+        sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
+        sobre.set_copyright("© 2026 Vilmar Catafesta")
+        sobre.set_website("https://voidbr.org")
+        sobre.set_website_label("voidbr.org")
+        sobre.set_license_type(Gtk.License.BSD)
+        sobre.set_logo_icon_name("preferences-desktop")
+        sobre.present()
+
+
+class AppTweaks(Gtk.Application):
+    def __init__(self, aba=None):
+        super().__init__(application_id=APP_ID,
+                         flags=getattr(Gio.ApplicationFlags, "DEFAULT_FLAGS",
+                                       Gio.ApplicationFlags.FLAGS_NONE))
+        self.aba = aba
+
+    def do_activate(self):
+        janela = self.props.active_window or JanelaTweaks(self, self.aba)
+        janela.present()
+
+
+def main():
+    args = sys.argv[1:]
+    if "--version" in args:
+        print(f"voidbr-hyprland-tweaks {VERSAO}")
+        return 0
+    if "--help" in args or "-h" in args:
+        print(_("Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"))
+        return 0
+    aba = None
+    if "--aba" in args:
+        i = args.index("--aba")
+        aba = args[i + 1] if i + 1 < len(args) else None
+    return AppTweaks(aba).run([sys.argv[0]])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
