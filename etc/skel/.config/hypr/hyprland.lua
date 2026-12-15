@@ -58,7 +58,7 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("xdg-user-dirs-update")
    -- oferece renomear as pastas (Documentos, Imagens...) quando o idioma muda
    hl.exec_cmd("xdg-user-dirs-gtk-update")
-   hl.exec_cmd("/usr/local/bin/voidbr-hyprland-change-wallpaper")
+   -- a troca do papel de parede é feita pelo próprio hyprpaper (hyprpaper.conf)
 -- hl.exec_cmd(terminal)
 end)
 

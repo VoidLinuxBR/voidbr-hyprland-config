@@ -64,7 +64,7 @@
     "return-type": "json",
     "interval": "once",
     "tooltip": true,
-    "on-click": "/usr/local/bin/voidbr-hyprland-change-wallpaper --uma"
+    "on-click": "/usr/local/bin/voidbr-hyprland-change-wallpaper"
   },
 
   "custom/about": {
@@ -138,6 +138,6 @@
     "return-type": "json",
     "interval": "once",
     "tooltip": true,
-    "on-click": "nwg-bar"
+    "on-click": "/usr/local/bin/voidbr-hyprland-power"
   }
 }

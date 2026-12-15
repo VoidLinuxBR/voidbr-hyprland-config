@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# ====================================================================
+# VoidBR Hyprland - Menu de energia (nwg-bar) com os nomes traduzidos
+# Gera o modelo do nwg-bar no idioma da sessão (~/.cache/voidbr) e abre.
+# Created: seg 14 dez 2026 21:26:51 -04
+# Updated: seg 14 dez 2026 22:35:55 -04
+# Version: 1.0.0
+# ====================================================================
+# Tradução (gettext): textos em pt_BR, traduzidos por /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-hyprland-power.mo
+export TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN=voidbr-hyprland-power
+type -P gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
+json_esc() { local s="$1"; s="${s//\\/\\\\}"; s="${s//\"/\\\"}"; printf '%s' "$s"; }
+
+# já aberto: fecha
+pkill -x nwg-bar && exit 0
+
+modelo="${XDG_CACHE_HOME:-$HOME/.cache}/voidbr/nwg-bar.json"
+mkdir -p "${modelo%/*}"
+# igual ao Super+M: hyprshutdown (fecha os apps antes) ou o exit do Hyprland.
+# O nwg-bar não usa shell: separa o comando nos espaços, então nada de aspas aqui.
+if command -v hyprshutdown >/dev/null 2>&1; then
+	sair="hyprshutdown"
+else
+	sair="hyprctl dispatch hl.dsp.exit()"
+fi
+item() { printf '  {"label": "%s", "exec": "%s", "icon": "%s"}' "$(json_esc "$1")" "$2" "$3"; }
+{
+	echo '['
+	item "$(gettext 'Bloquear')" "hyprlock" system-lock-screen-symbolic
+	echo ','
+	item "$(gettext 'Sair')" "$sair" system-log-out-symbolic
+	echo ','
+	item "$(gettext 'Suspender')" "loginctl suspend" system-suspend-symbolic
+	echo ','
+	item "$(gettext 'Reiniciar')" "loginctl reboot" system-reboot-symbolic
+	echo ','
+	item "$(gettext 'Desligar')" "loginctl poweroff" system-shutdown-symbolic
+	printf '\n]\n'
+} >"$modelo"
+
+exec nwg-bar -t "$modelo"

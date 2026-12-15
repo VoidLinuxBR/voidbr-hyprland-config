@@ -1,28 +1,14 @@
 #!/bin/bash
 
-# Uso: voidbr-hyprland-change-wallpaper          troca a cada 60 s (autostart)
-#      voidbr-hyprland-change-wallpaper --uma    troca uma vez só (botão da Waybar)
+# Troca o papel de parede na hora (botão da Waybar).
+# A troca automática a cada 60 s é feita pelo próprio hyprpaper
+# (~/.config/hypr/hyprpaper.conf: pasta, timeout e order = random-shuffle).
+# Reiniciar o hyprpaper sorteia outra imagem; não usamos
+# "hyprctl hyprpaper wallpaper", que no hyprpaper 0.8.4 deixa a tela vazia.
 
-DIR="/usr/share/backgrounds/voidbr/"
-
-sortear() {
-    find "$DIR" -type f \( \
-        -iname "*.jpg" -o \
-        -iname "*.jpeg" -o \
-        -iname "*.png" -o \
-        -iname "*.avif" -o \
-        -iname "*.heic" -o \
-        -iname "*.webp" \) | shuf -n1
-}
-
-if [ "${1:-}" = "--uma" ]; then
-    img=$(sortear)
-    [ -n "$img" ] && hyprctl hyprpaper wallpaper ",$img"
-    exit 0
-fi
-
-while :; do
-    sleep 60
-    img=$(sortear)
-    [ -n "$img" ] && hyprctl hyprpaper wallpaper ",$img"
+pkill -x hyprpaper
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+    pgrep -x hyprpaper >/dev/null || break
+    sleep 0.2
 done
+setsid -f hyprpaper >/dev/null 2>&1
