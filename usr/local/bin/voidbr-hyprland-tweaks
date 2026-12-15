@@ -3,7 +3,7 @@
 #
 #   voidbr-hyprland-tweaks
 #   Created: dom 13 dez 2026 18:11:20 -04
-#   Altered: dom 13 dez 2026 18:11:20 -04
+#   Altered: ter 15 dez 2026 12:54:18 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -20,6 +20,13 @@
 #     do VoidBR carrega no fim; recarrega com "hyprctl reload" e, se o Hyprland
 #     acusar erro no arquivo, volta como estava. Textos traduzidos (gettext,
 #     domínio voidbr-hyprland-tweaks).
+#   - v1.1 (2026-12-15): Modo de configuração e perfis (voidbr_modo_ui, do
+#     voidbr-utils): botão "👤 Usuário" (configuração própria: as atualizações
+#     dos pacotes não mexem na pasta; pode restaurar a guardada), botão
+#     "🗂️ Perfis" (salvar/carregar perfis e restaurar backups) e o modo na
+#     barra de status.
+#     "↩️ Padrão VoidBR" e "🔵 Padrão Hyprland" marcam o modo ao Aplicar
+#     (antes de gravar; ao sair do modo Usuário, a configuração dele é guardada).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -70,7 +77,7 @@ gettext.bindtextdomain("voidbr-hyprland-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-hyprland-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.0"
+VERSAO = "1.1"
 APP_ID = "org.voidbr.HyprlandTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -361,6 +368,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
 
         sys.path.insert(0, MODULOS)
+        # modo de configuração (VoidBR / Padrão / Usuário) e perfis: vêm do voidbr-utils
+        try:
+            import voidbr_modo_ui
+            self.modo_ui = voidbr_modo_ui
+        except ImportError:
+            self.modo_ui = None  # voidbr-utils antigo: o app segue sem o modo
+        self.modo_pendente = None
         # aba "Idioma e região": vem do voidbr-utils; cada parte tem o próprio botão
         try:
             import voidbr_regiao_aba
@@ -407,6 +421,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
         self.b_aplicar.add_css_class("botao-verde")
         self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        if self.modo_ui:
+            linha.append(self.modo_ui.criar_botao_usuario(self, "Hyprland", self.ao_mudar_modo))
+            if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
+                linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
         for b in (b_hyprland, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
@@ -545,25 +563,43 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         }
 
     def recarregar(self):
+        self.modo_pendente = None
         self.antes = valores_atuais()
         self.mostrar(self.antes)
         self.antes = self.coletar()  # já normalizado como a tela mostra
         self.status(_("✔ Configurações atuais carregadas."))
 
+    def ao_mudar_modo(self, texto):
+        # botões "👤 Usuário" e "🗂️ Perfis": a configuração pode ter mudado
+        self.recarregar()
+        self.status(texto)
+
     def status(self, texto):
+        if self.modo_ui:
+            texto = "%s\n%s" % (texto, self.modo_ui.texto_status("Hyprland"))
         self.label_status.set_text(texto)
 
     # ----- botões -----
 
     def ao_clicar_voidbr(self, *_args):
         self.mostrar(valores_voidbr())
+        self.modo_pendente = "voidbr"
         self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
 
     def ao_clicar_hyprland(self, *_args):
         self.mostrar(valores_hyprland())
+        self.modo_pendente = "padrao"
         self.status(_("🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."))
 
     def ao_clicar_aplicar(self, *_args):
+        # botão de padrão: marca o modo ANTES de gravar (ao sair do modo Usuário,
+        # o voidbr-modo guarda a configuração dele, que ainda está intacta)
+        if self.modo_pendente and self.modo_ui:
+            ok, msg = self.modo_ui.marcar(self.modo_pendente)
+            if not ok:
+                self.status("⚠️ " + msg)
+                return
+        self.modo_pendente = None
         # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
         pendente = getattr(self.aba_login, "pendente", None)
         if pendente is not None and pendente():
