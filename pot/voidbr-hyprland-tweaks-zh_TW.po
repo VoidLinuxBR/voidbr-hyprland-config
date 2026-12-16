@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-hyprland-tweaks\n"
-"POT-Creation-Date: 2026-12-13 17:58-0400\n"
-"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"POT-Creation-Date: 2026-12-15 23:55-0400\n"
+"PO-Revision-Date: 2026-12-15 23:55-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: zh_TW\n"
@@ -14,276 +14,622 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:83
+#: usr/local/bin/voidbr-hyprland-tweaks:124
+msgid "Trocar sozinho (imagens de uma pasta)"
+msgstr "自動切換（資料夾中的圖片）"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:125
+msgid "Uma imagem fixa"
+msgstr "固定圖片"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Preencher (corta as sobras)"
+msgstr "填滿（裁掉多餘部分）"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Caber (sem cortar)"
+msgstr "符合（不裁剪）"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Esticar"
+msgstr "延展"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Lado a lado"
+msgstr "並排"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:144
 msgid "VoidBR (degradê ciano e verde)"
 msgstr "VoidBR（青色和綠色漸層）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:85
+#: usr/local/bin/voidbr-hyprland-tweaks:146
 msgid "Branco (padrão do Hyprland)"
 msgstr "白色（Hyprland 預設）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:86
+#: usr/local/bin/voidbr-hyprland-tweaks:147
 msgid "Azul Tokyo Night"
 msgstr "Tokyo Night 藍"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:87
+#: usr/local/bin/voidbr-hyprland-tweaks:148
 msgid "Ciano"
 msgstr "青色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:88
+#: usr/local/bin/voidbr-hyprland-tweaks:149
 msgid "Verde"
 msgstr "綠色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:89
+#: usr/local/bin/voidbr-hyprland-tweaks:150
 msgid "Lilás"
 msgstr "淡紫色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:90
+#: usr/local/bin/voidbr-hyprland-tweaks:151
 msgid "Laranja"
 msgstr "橘色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:91
+#: usr/local/bin/voidbr-hyprland-tweaks:152
 msgid "Vermelho"
 msgstr "紅色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:92
+#: usr/local/bin/voidbr-hyprland-tweaks:153
 msgid "Espiral (divide a tela ao meio)"
 msgstr "螺旋（螢幕對半分）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:93
+#: usr/local/bin/voidbr-hyprland-tweaks:154
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "主從（一個主視窗加一個堆疊）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:94
+#: usr/local/bin/voidbr-hyprland-tweaks:155
 msgid "Rolagem (colunas lado a lado)"
 msgstr "捲動（欄並排）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:205
-msgid "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."
-msgstr "-- 由 VoidBR Hyprland Tweaks 產生。請勿編輯：請使用該應用程式。"
+#: usr/local/bin/voidbr-hyprland-tweaks:157
+msgid "Ilha VoidBR (flutuante, cantos arredondados)"
+msgstr "VoidBR 懸浮島（浮動，圓角）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço entre janelas"
-msgstr "視窗間距"
+#: usr/local/bin/voidbr-hyprland-tweaks:158
+msgid "Inteira (de ponta a ponta, colada na borda)"
+msgstr "全寬（從邊到邊，貼著螢幕邊緣）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço até a borda da tela"
-msgstr "到螢幕邊緣的間距"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Em cima"
+msgstr "頂部"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "borda"
-msgstr "邊框"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Embaixo"
+msgstr "底部"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cantos"
-msgstr "圓角"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "Título da janela"
+msgstr "視窗標題"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cor da borda"
-msgstr "邊框顏色"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "nome da janela em foco no meio da barra"
+msgstr "在列中間顯示目前視窗名稱"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "layout"
-msgstr "版面配置"
+#: usr/local/bin/voidbr-hyprland-tweaks:165
+msgid "Botão de aplicativos"
+msgstr "應用程式按鈕"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "desfoque"
-msgstr "模糊"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "Botão de atalhos"
+msgstr "快速鍵按鈕"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "sombra"
-msgstr "陰影"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "lista dos atalhos (Super+F1)"
+msgstr "快速鍵清單（Super+F1）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "animações"
-msgstr "動畫"
+#: usr/local/bin/voidbr-hyprland-tweaks:167
+msgid "Volume e microfone"
+msgstr "音量和麥克風"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "rolagem natural"
-msgstr "自然捲動"
+#: usr/local/bin/voidbr-hyprland-tweaks:169
+msgid "Memória"
+msgstr "記憶體"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:274
-msgid "toque para clicar"
-msgstr "輕觸點選"
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "Bateria"
+msgstr "電池"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:313
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "só aparece em notebook"
+msgstr "僅在筆電上顯示"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:171
+msgid "Relógio e calendário"
+msgstr "時鐘和日曆"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:172
+msgid "Rede"
+msgstr "網路"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "Bandeja"
+msgstr "系統匣"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "rede, Bluetooth, pendrives e apps em segundo plano"
+msgstr "網路、藍牙、隨身碟和背景應用程式"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:398
+msgid "O Hyprland recusou a configuração e nada foi mudado:\n"
+msgstr "Hyprland 拒絕了設定，未做任何變更：\n"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "janelas"
+msgstr "視窗"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "barra"
+msgstr "列"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "aparência"
+msgstr "外觀"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "papel de parede"
+msgstr "桌布"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "teclado"
+msgstr "鍵盤"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "touchpad"
+msgstr "觸控板"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:891
+msgid "áreas de trabalho"
+msgstr "工作區"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:901
+msgid "Gravando e recarregando o Hyprland…"
+msgstr "正在儲存並重新載入 Hyprland…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:907
+msgid "Aparência…"
+msgstr "外觀…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:918
+msgid "Barra…"
+msgstr "列…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:936
+msgid "Papel de parede…"
+msgstr "桌布…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:954
+#, python-format
+msgid "%s (atual)"
+msgstr "%s（目前）"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:996
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "縮小字型（Ctrl -）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:314
+#: usr/local/bin/voidbr-hyprland-tweaks:997
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "正常大小（Ctrl 0）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:315
+#: usr/local/bin/voidbr-hyprland-tweaks:998
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "放大字型（Ctrl +）"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:323
+#: usr/local/bin/voidbr-hyprland-tweaks:1006
+msgid "📝 Editar o config do Hyprland"
+msgstr "📝 編輯 Hyprland 的 config"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1007
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ 關於 / 致謝"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:349
-msgid "Aparência, touchpad, idioma e tela de login"
-msgstr "外觀、觸控板、語言和登入畫面"
+#: usr/local/bin/voidbr-hyprland-tweaks:1035
+msgid "Janelas, barra em ilha, aparência, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
+msgstr "視窗、島式列、外觀、桌布、鍵盤、工作區、語言和登入畫面"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:357
+#: usr/local/bin/voidbr-hyprland-tweaks:1043
+msgid "🪟 Janelas"
+msgstr "🪟 視窗"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1044
+msgid "🧱 Barra"
+msgstr "🧱 列"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1045
 msgid "🎨 Aparência"
 msgstr "🎨 外觀"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:358
-msgid "⌨️ Touchpad"
-msgstr "⌨️ 觸控板"
+#: usr/local/bin/voidbr-hyprland-tweaks:1046
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ 桌布"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:370
+#: usr/local/bin/voidbr-hyprland-tweaks:1047
+msgid "⌨️ Teclado e touchpad"
+msgstr "⌨️ 鍵盤和觸控板"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1048
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ 工作區"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1071
 msgid "🌐 Idioma e região"
 msgstr "🌐 語言和地區"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:374
+#: usr/local/bin/voidbr-hyprland-tweaks:1075
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "「語言和地區」分頁已關閉：%s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:386
+#: usr/local/bin/voidbr-hyprland-tweaks:1087
 msgid "🔐 Tela de login"
 msgstr "🔐 登入畫面"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:391
+#: usr/local/bin/voidbr-hyprland-tweaks:1092
 #, python-format
 msgid "aba Tela de login desligada: %s"
 msgstr "登入畫面分頁已停用：%s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:401
+#: usr/local/bin/voidbr-hyprland-tweaks:1102
 msgid "🔵 Padrão Hyprland"
 msgstr "🔵 Hyprland 預設"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:404
+#: usr/local/bin/voidbr-hyprland-tweaks:1103
+msgid "Carrega os valores de fábrica do Hyprland (janelas, teclado e touchpad). Barra, tema e papel de parede ficam como estão. Depois clique em ✅ Aplicar."
+msgstr "載入 Hyprland 的出廠值（視窗、鍵盤和觸控板）。列、主題和桌布保持不變。然後點選 ✅ 套用。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1108
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ VoidBR 預設"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:407
+#: usr/local/bin/voidbr-hyprland-tweaks:1109
+msgid "Carrega o visual VoidBR completo: janelas, barra em ilha, tema e papel de parede. Depois clique em ✅ Aplicar."
+msgstr "載入完整的 VoidBR 外觀：視窗、島式列、主題和桌布。然後點選 ✅ 套用。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1114
 msgid "✅ Aplicar"
 msgstr "✅ 套用"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:487
+#: usr/local/bin/voidbr-hyprland-tweaks:1216
 msgid "Janelas"
 msgstr "視窗"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:488
+#: usr/local/bin/voidbr-hyprland-tweaks:1217
 msgid "Layout"
 msgstr "版面配置"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:489
+#: usr/local/bin/voidbr-hyprland-tweaks:1218
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "新視窗如何分配工作區"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:490
+#: usr/local/bin/voidbr-hyprland-tweaks:1219
 msgid "Espaço entre janelas"
 msgstr "視窗間距"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:491
+#: usr/local/bin/voidbr-hyprland-tweaks:1220
 msgid "Espaço até a borda da tela"
 msgstr "到螢幕邊緣的間距"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:492
+#: usr/local/bin/voidbr-hyprland-tweaks:1221
+msgid "Foco segue o mouse"
+msgstr "焦點跟隨滑鼠"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1222
+msgid "A janela sob o mouse recebe o teclado, sem precisar clicar."
+msgstr "無需點擊，滑鼠下方的視窗就會接收鍵盤輸入。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1223
 msgid "Moldura"
 msgstr "邊框"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:493
+#: usr/local/bin/voidbr-hyprland-tweaks:1224
 msgid "Borda"
 msgstr "邊框寬度"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:494
+#: usr/local/bin/voidbr-hyprland-tweaks:1225
 msgid "Cantos arredondados"
 msgstr "圓角"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:495
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "Cor da borda"
 msgstr "邊框顏色"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:496
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "a borda da janela em foco"
 msgstr "焦點視窗的邊框"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:497
+#: usr/local/bin/voidbr-hyprland-tweaks:1228
 msgid "Efeitos"
 msgstr "效果"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:498
+#: usr/local/bin/voidbr-hyprland-tweaks:1229
+msgid "Opacidade das janelas sem foco"
+msgstr "未聚焦視窗的不透明度"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1230
+msgid "Com 100%, todas ficam sólidas."
+msgstr "100% 時全部不透明。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1231
 msgid "Desfoque"
 msgstr "模糊"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:499
+#: usr/local/bin/voidbr-hyprland-tweaks:1232
 msgid "atrás de janelas transparentes, da barra e dos menus"
 msgstr "透明視窗、列和選單的背後"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:500
+#: usr/local/bin/voidbr-hyprland-tweaks:1233
 msgid "Sombra nas janelas"
 msgstr "視窗陰影"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:501
+#: usr/local/bin/voidbr-hyprland-tweaks:1234
 msgid "Animações"
 msgstr "動畫"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:505
+#: usr/local/bin/voidbr-hyprland-tweaks:1238
+msgid "Estilo"
+msgstr "樣式"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1239
+msgid "Estilo da barra"
+msgstr "列樣式"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1240
+msgid "Ilha VoidBR: flutua afastada da borda, com cantos arredondados."
+msgstr "VoidBR 島：與邊緣分開懸浮，帶圓角。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1242
+msgid "Opacidade do fundo"
+msgstr "背景不透明度"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1243
+msgid "100% é o fundo sólido; menos deixa o papel de parede aparecer."
+msgstr "100% 為不透明背景；調低可透出桌布。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1245
+msgid "Posição e tamanho"
+msgstr "位置和大小"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1246
+msgid "Posição na tela"
+msgstr "螢幕位置"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1247
+msgid "Altura"
+msgstr "高度"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1248
+msgid "Módulos"
+msgstr "模組"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1252
+msgid "O botão VoidBR, as áreas de trabalho, o botão deste app e o de energia ficam sempre na barra."
+msgstr "VoidBR 按鈕、工作區、本應用程式的按鈕和電源按鈕始終留在列上。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1257
+msgid "Tema dos aplicativos"
+msgstr "應用程式主題"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1259
+msgid "Tema GTK"
+msgstr "GTK 主題"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1260
+msgid "Visual dos apps GTK (Thunar, Firefox, este app…). Vale também para os apps X11 pelo xsettingsd e aparece no nwg-look."
+msgstr "GTK 應用程式（Thunar、Firefox、本應用程式…）的外觀。也會透過 xsettingsd 作用於 X11 應用程式，並顯示在 nwg-look 中。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1262
+msgid "Preferir modo escuro"
+msgstr "偏好深色模式"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1263
+msgid "Apps que seguem o sistema (Firefox…) abrem no escuro."
+msgstr "跟隨系統的應用程式（Firefox…）以深色開啟。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1265
+msgid "Ícones"
+msgstr "圖示"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1266
+msgid "Cursor"
+msgstr "游標"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1268
+msgid "Tema do cursor"
+msgstr "游標主題"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1269
+msgid "Tamanho do cursor"
+msgstr "游標大小"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1270
+msgid "Nos apps já abertos o cursor muda no próximo login."
+msgstr "已開啟的應用程式中，游標在下次登入時變更。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1271
+msgid "Fonte da interface"
+msgstr "介面字型"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1273
+msgid "Fonte"
+msgstr "字型"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1274
+msgid "Tamanho"
+msgstr "大小"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1278
+msgid "Papel de parede"
+msgstr "桌布"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1279
+msgid "Como mostrar"
+msgstr "顯示方式"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1282
+msgid "Pasta das imagens"
+msgstr "圖片資料夾"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1283
+msgid "Uma imagem da pasta, sorteada, troca sozinha de tempos em tempos."
+msgstr "從資料夾中隨機選取的圖片會不時自動更換。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1285
+msgid "Trocar a cada"
+msgstr "切換間隔"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1287
+msgid "Imagem"
+msgstr "圖片"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1288
+msgid "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+msgstr "來自 voidbr-wallpapers 和 ~/.local/share/backgrounds 的圖片。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1290
+msgid "📂 Escolher outra imagem…"
+msgstr "📂 選擇其他圖片…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1294
+msgid "Ajuste na tela"
+msgstr "螢幕調整"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1295
+msgid "Como a imagem ocupa a tela quando o tamanho não bate."
+msgstr "圖片尺寸與螢幕不符時的填滿方式。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1296
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "作用於所有工作區和所有顯示器。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1307
+msgid "Teclado"
+msgstr "鍵盤"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1308
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ 鍵盤配置使用系統設定，與終端機和登入畫面相同：請在 🌐 語言和地區 分頁中變更。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Num Lock ligado ao entrar"
+msgstr "登入時開啟數字鎖定"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Vale no próximo login."
+msgstr "下次登入時生效。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1311
+msgid "Velocidade de repetição"
+msgstr "重複速度"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1312
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "按住按鍵時每秒重複的次數。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1313
+msgid "Espera antes de repetir"
+msgstr "重複前的等待時間"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1314
 msgid "Touchpad"
 msgstr "觸控板"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:506
-msgid "Rolagem natural"
-msgstr "自然捲動"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:507
-msgid "o conteúdo acompanha o dedo, como no celular"
-msgstr "內容隨手指移動，像手機一樣"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:508
+#: usr/local/bin/voidbr-hyprland-tweaks:1315
 msgid "Toque para clicar"
 msgstr "輕觸點擊"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:509
+#: usr/local/bin/voidbr-hyprland-tweaks:1316
 msgid "um toque leve no touchpad vale como clique"
 msgstr "輕觸觸控板即視為點選"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:510
-msgid "O teclado vem do sistema: troque na aba 🌐 Idioma e região."
-msgstr "鍵盤由系統設定：請在 🌐 語言和地區 分頁中變更。"
+#: usr/local/bin/voidbr-hyprland-tweaks:1317
+msgid "Rolagem natural"
+msgstr "自然捲動"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:551
+#: usr/local/bin/voidbr-hyprland-tweaks:1318
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "內容跟隨手指移動，就像手機一樣。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1319
+msgid "Desligar enquanto digita"
+msgstr "打字時停用"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1320
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "避免手掌誤觸點擊。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1321
+msgid "Mouse e touchpad"
+msgstr "滑鼠和觸控板"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1322
+msgid "Rolagem natural no mouse"
+msgstr "滑鼠自然捲動"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1323
+msgid "Velocidade do ponteiro"
+msgstr "指標速度"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1324
+msgid "0 é o padrão."
+msgstr "0 為預設值。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1328
+msgid "Áreas de trabalho"
+msgstr "工作區"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1329
+msgid "Sempre na barra"
+msgstr "始終在列上"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1330
+msgid "Quantas áreas aparecem fixas na barra, mesmo vazias. As outras surgem quando forem usadas."
+msgstr "固定顯示在列上的工作區數量，即使為空。其他工作區在使用時才出現。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1332
+msgid "Super+1…0 vai para a área; Super+Shift+1…0 leva a janela junto. Super+rolagem do mouse passa de uma para outra."
+msgstr "Super+1…0 切換到工作區；Super+Shift+1…0 帶著視窗一起移動。Super+滑鼠滾輪依序切換。"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1431
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ 已載入目前設定。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:560
+#: usr/local/bin/voidbr-hyprland-tweaks:1449
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ 已載入 VoidBR 預設值。請按一下 ✅ 套用。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:564
+#: usr/local/bin/voidbr-hyprland-tweaks:1454
 msgid "🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."
 msgstr "🔵 已載入 Hyprland 預設值。請按一下 ✅ 套用。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:576
-#, python-format
-msgid " — o resto foi aplicado: %s."
-msgstr " — 其餘已套用：%s。"
+#: usr/local/bin/voidbr-hyprland-tweaks:1490
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ 沒有任何變更。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:578
+#: usr/local/bin/voidbr-hyprland-tweaks:1493
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ 已套用：%s。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:580
-msgid "ℹ️ Nada mudou."
-msgstr "ℹ️ 沒有任何變更。"
+#: usr/local/bin/voidbr-hyprland-tweaks:1497
+msgid "Imagem do papel de parede"
+msgstr "桌布圖片"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:616
+#: usr/local/bin/voidbr-hyprland-tweaks:1499
+msgid "Imagens"
+msgstr "圖片"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1560
 msgid ""
 "Ajustes do VoidBR no Hyprland:\n"
-"aparência, touchpad,\n"
+"janelas, barra em ilha, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 msgstr ""
-"VoidBR 的 Hyprland 調整：\n"
-"外觀、觸控板、\n"
+"Hyprland 的 VoidBR 設定：\n"
+"視窗、島式列、外觀、\n"
+"桌布、鍵盤、工作區、\n"
 "語言和登入畫面。"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:645
-msgid "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
-msgstr "用法：voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
+#: usr/local/bin/voidbr-hyprland-tweaks:1589
+msgid "Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"
+msgstr "用法：voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"

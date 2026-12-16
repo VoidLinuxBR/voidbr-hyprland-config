@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-hyprland-tweaks\n"
-"POT-Creation-Date: 2026-12-13 17:58-0400\n"
-"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"POT-Creation-Date: 2026-12-15 23:55-0400\n"
+"PO-Revision-Date: 2026-12-15 23:55-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: ru <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: ru\n"
@@ -14,276 +14,622 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:83
+#: usr/local/bin/voidbr-hyprland-tweaks:124
+msgid "Trocar sozinho (imagens de uma pasta)"
+msgstr "Менять самостоятельно (изображения из папки)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:125
+msgid "Uma imagem fixa"
+msgstr "Одно изображение"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Preencher (corta as sobras)"
+msgstr "Заполнить (обрезая лишнее)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Caber (sem cortar)"
+msgstr "Вписать (без обрезки)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Esticar"
+msgstr "Растянуть"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Lado a lado"
+msgstr "Рядом"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:144
 msgid "VoidBR (degradê ciano e verde)"
 msgstr "VoidBR (градиент голубой и зелёный)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:85
+#: usr/local/bin/voidbr-hyprland-tweaks:146
 msgid "Branco (padrão do Hyprland)"
 msgstr "Белый (стандарт Hyprland)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:86
+#: usr/local/bin/voidbr-hyprland-tweaks:147
 msgid "Azul Tokyo Night"
 msgstr "Синий Tokyo Night"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:87
+#: usr/local/bin/voidbr-hyprland-tweaks:148
 msgid "Ciano"
 msgstr "Голубой"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:88
+#: usr/local/bin/voidbr-hyprland-tweaks:149
 msgid "Verde"
 msgstr "Зелёный"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:89
+#: usr/local/bin/voidbr-hyprland-tweaks:150
 msgid "Lilás"
 msgstr "Сиреневый"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:90
+#: usr/local/bin/voidbr-hyprland-tweaks:151
 msgid "Laranja"
 msgstr "Оранжевый"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:91
+#: usr/local/bin/voidbr-hyprland-tweaks:152
 msgid "Vermelho"
 msgstr "Красный"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:92
+#: usr/local/bin/voidbr-hyprland-tweaks:153
 msgid "Espiral (divide a tela ao meio)"
 msgstr "Спираль (делит экран пополам)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:93
+#: usr/local/bin/voidbr-hyprland-tweaks:154
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "Мастер (главное окно и стопка)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:94
+#: usr/local/bin/voidbr-hyprland-tweaks:155
 msgid "Rolagem (colunas lado a lado)"
 msgstr "Прокрутка (столбцы рядом)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:205
-msgid "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."
-msgstr "-- Создано VoidBR Hyprland Tweaks. Не редактируйте: используйте приложение."
+#: usr/local/bin/voidbr-hyprland-tweaks:157
+msgid "Ilha VoidBR (flutuante, cantos arredondados)"
+msgstr "Остров VoidBR (плавающая, скруглённые углы)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço entre janelas"
-msgstr "отступ между окнами"
+#: usr/local/bin/voidbr-hyprland-tweaks:158
+msgid "Inteira (de ponta a ponta, colada na borda)"
+msgstr "Во всю ширину (от края до края, у края экрана)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço até a borda da tela"
-msgstr "отступ до края экрана"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Em cima"
+msgstr "Вверху"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "borda"
-msgstr "рамка"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Embaixo"
+msgstr "Внизу"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cantos"
-msgstr "углы"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "Título da janela"
+msgstr "Заголовок окна"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cor da borda"
-msgstr "цвет рамки"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "nome da janela em foco no meio da barra"
+msgstr "имя активного окна в середине панели"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "layout"
-msgstr "раскладка окон"
+#: usr/local/bin/voidbr-hyprland-tweaks:165
+msgid "Botão de aplicativos"
+msgstr "Кнопка приложений"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "desfoque"
-msgstr "размытие"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "Botão de atalhos"
+msgstr "Кнопка горячих клавиш"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "sombra"
-msgstr "тень"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "lista dos atalhos (Super+F1)"
+msgstr "список горячих клавиш (Super+F1)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "animações"
-msgstr "анимация"
+#: usr/local/bin/voidbr-hyprland-tweaks:167
+msgid "Volume e microfone"
+msgstr "Громкость и микрофон"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "rolagem natural"
-msgstr "естественная прокрутка"
+#: usr/local/bin/voidbr-hyprland-tweaks:169
+msgid "Memória"
+msgstr "Память"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:274
-msgid "toque para clicar"
-msgstr "нажатие касанием"
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "Bateria"
+msgstr "Батарея"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:313
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "só aparece em notebook"
+msgstr "показывается только на ноутбуках"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:171
+msgid "Relógio e calendário"
+msgstr "Часы и календарь"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:172
+msgid "Rede"
+msgstr "Сеть"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "Bandeja"
+msgstr "Трей"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "rede, Bluetooth, pendrives e apps em segundo plano"
+msgstr "сеть, Bluetooth, флешки и фоновые приложения"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:398
+msgid "O Hyprland recusou a configuração e nada foi mudado:\n"
+msgstr "Hyprland отклонил настройки, ничего не изменено:\n"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "janelas"
+msgstr "окна"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "barra"
+msgstr "панель"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "aparência"
+msgstr "внешний вид"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "papel de parede"
+msgstr "обои"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "teclado"
+msgstr "клавиатура"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "touchpad"
+msgstr "тачпад"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:891
+msgid "áreas de trabalho"
+msgstr "рабочие столы"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:901
+msgid "Gravando e recarregando o Hyprland…"
+msgstr "Сохранение и перезагрузка Hyprland…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:907
+msgid "Aparência…"
+msgstr "Внешний вид…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:918
+msgid "Barra…"
+msgstr "Панель…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:936
+msgid "Papel de parede…"
+msgstr "Обои…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:954
+#, python-format
+msgid "%s (atual)"
+msgstr "%s (текущий)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:996
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Уменьшить шрифт (Ctrl -)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:314
+#: usr/local/bin/voidbr-hyprland-tweaks:997
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Обычный размер (Ctrl 0)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:315
+#: usr/local/bin/voidbr-hyprland-tweaks:998
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Увеличить шрифт (Ctrl +)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:323
+#: usr/local/bin/voidbr-hyprland-tweaks:1006
+msgid "📝 Editar o config do Hyprland"
+msgstr "📝 Изменить config Hyprland"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1007
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ О программе / Авторы"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:349
-msgid "Aparência, touchpad, idioma e tela de login"
-msgstr "Внешний вид, тачпад, язык и экран входа"
+#: usr/local/bin/voidbr-hyprland-tweaks:1035
+msgid "Janelas, barra em ilha, aparência, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
+msgstr "Окна, панель-остров, внешний вид, обои, клавиатура, рабочие столы, язык и экран входа"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:357
+#: usr/local/bin/voidbr-hyprland-tweaks:1043
+msgid "🪟 Janelas"
+msgstr "🪟 Окна"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1044
+msgid "🧱 Barra"
+msgstr "🧱 Панель"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1045
 msgid "🎨 Aparência"
 msgstr "🎨 Внешний вид"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:358
-msgid "⌨️ Touchpad"
-msgstr "⌨️ Тачпад"
+#: usr/local/bin/voidbr-hyprland-tweaks:1046
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Обои"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:370
+#: usr/local/bin/voidbr-hyprland-tweaks:1047
+msgid "⌨️ Teclado e touchpad"
+msgstr "⌨️ Клавиатура и тачпад"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1048
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ Рабочие столы"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1071
 msgid "🌐 Idioma e região"
 msgstr "🌐 Язык и регион"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:374
+#: usr/local/bin/voidbr-hyprland-tweaks:1075
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "вкладка «Язык и регион» отключена: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:386
+#: usr/local/bin/voidbr-hyprland-tweaks:1087
 msgid "🔐 Tela de login"
 msgstr "🔐 Экран входа"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:391
+#: usr/local/bin/voidbr-hyprland-tweaks:1092
 #, python-format
 msgid "aba Tela de login desligada: %s"
 msgstr "вкладка «Экран входа» отключена: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:401
+#: usr/local/bin/voidbr-hyprland-tweaks:1102
 msgid "🔵 Padrão Hyprland"
 msgstr "🔵 Стандарт Hyprland"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:404
+#: usr/local/bin/voidbr-hyprland-tweaks:1103
+msgid "Carrega os valores de fábrica do Hyprland (janelas, teclado e touchpad). Barra, tema e papel de parede ficam como estão. Depois clique em ✅ Aplicar."
+msgstr "Загружает заводские значения Hyprland (окна, клавиатура и тачпад). Панель, тема и обои остаются как есть. Затем нажмите ✅ Применить."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1108
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ Стандарт VoidBR"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:407
+#: usr/local/bin/voidbr-hyprland-tweaks:1109
+msgid "Carrega o visual VoidBR completo: janelas, barra em ilha, tema e papel de parede. Depois clique em ✅ Aplicar."
+msgstr "Загружает полный вид VoidBR: окна, панель-остров, тема и обои. Затем нажмите ✅ Применить."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1114
 msgid "✅ Aplicar"
 msgstr "✅ Применить"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:487
+#: usr/local/bin/voidbr-hyprland-tweaks:1216
 msgid "Janelas"
 msgstr "Окна"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:488
+#: usr/local/bin/voidbr-hyprland-tweaks:1217
 msgid "Layout"
 msgstr "Раскладка окон"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:489
+#: usr/local/bin/voidbr-hyprland-tweaks:1218
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "как новые окна делят рабочий стол"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:490
+#: usr/local/bin/voidbr-hyprland-tweaks:1219
 msgid "Espaço entre janelas"
 msgstr "Отступ между окнами"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:491
+#: usr/local/bin/voidbr-hyprland-tweaks:1220
 msgid "Espaço até a borda da tela"
 msgstr "Отступ до края экрана"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:492
+#: usr/local/bin/voidbr-hyprland-tweaks:1221
+msgid "Foco segue o mouse"
+msgstr "Фокус следует за мышью"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1222
+msgid "A janela sob o mouse recebe o teclado, sem precisar clicar."
+msgstr "Окно под мышью получает ввод с клавиатуры без щелчка."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1223
 msgid "Moldura"
 msgstr "Рамка"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:493
+#: usr/local/bin/voidbr-hyprland-tweaks:1224
 msgid "Borda"
 msgstr "Рамка"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:494
+#: usr/local/bin/voidbr-hyprland-tweaks:1225
 msgid "Cantos arredondados"
 msgstr "Скруглённые углы"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:495
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "Cor da borda"
 msgstr "Цвет рамки"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:496
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "a borda da janela em foco"
 msgstr "рамка активного окна"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:497
+#: usr/local/bin/voidbr-hyprland-tweaks:1228
 msgid "Efeitos"
 msgstr "Эффекты"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:498
+#: usr/local/bin/voidbr-hyprland-tweaks:1229
+msgid "Opacidade das janelas sem foco"
+msgstr "Непрозрачность неактивных окон"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1230
+msgid "Com 100%, todas ficam sólidas."
+msgstr "При 100% все непрозрачные."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1231
 msgid "Desfoque"
 msgstr "Размытие"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:499
+#: usr/local/bin/voidbr-hyprland-tweaks:1232
 msgid "atrás de janelas transparentes, da barra e dos menus"
 msgstr "за прозрачными окнами, панелью и меню"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:500
+#: usr/local/bin/voidbr-hyprland-tweaks:1233
 msgid "Sombra nas janelas"
 msgstr "Тень у окон"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:501
+#: usr/local/bin/voidbr-hyprland-tweaks:1234
 msgid "Animações"
 msgstr "Анимация"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:505
+#: usr/local/bin/voidbr-hyprland-tweaks:1238
+msgid "Estilo"
+msgstr "Стиль"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1239
+msgid "Estilo da barra"
+msgstr "Стиль панели"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1240
+msgid "Ilha VoidBR: flutua afastada da borda, com cantos arredondados."
+msgstr "Остров VoidBR: парит в стороне от края, со скруглёнными углами."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1242
+msgid "Opacidade do fundo"
+msgstr "Непрозрачность фона"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1243
+msgid "100% é o fundo sólido; menos deixa o papel de parede aparecer."
+msgstr "100% — сплошной фон; меньше — сквозь него видны обои."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1245
+msgid "Posição e tamanho"
+msgstr "Положение и размер"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1246
+msgid "Posição na tela"
+msgstr "Положение на экране"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1247
+msgid "Altura"
+msgstr "Высота"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1248
+msgid "Módulos"
+msgstr "Модули"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1252
+msgid "O botão VoidBR, as áreas de trabalho, o botão deste app e o de energia ficam sempre na barra."
+msgstr "Кнопка VoidBR, рабочие столы, кнопка этого приложения и кнопка питания всегда остаются на панели."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1257
+msgid "Tema dos aplicativos"
+msgstr "Тема приложений"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1259
+msgid "Tema GTK"
+msgstr "Тема GTK"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1260
+msgid "Visual dos apps GTK (Thunar, Firefox, este app…). Vale também para os apps X11 pelo xsettingsd e aparece no nwg-look."
+msgstr "Вид приложений GTK (Thunar, Firefox, это приложение…). Действует и для приложений X11 через xsettingsd и видно в nwg-look."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1262
+msgid "Preferir modo escuro"
+msgstr "Предпочитать тёмный режим"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1263
+msgid "Apps que seguem o sistema (Firefox…) abrem no escuro."
+msgstr "Приложения, следующие системе (Firefox…), открываются в тёмном режиме."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1265
+msgid "Ícones"
+msgstr "Значки"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1266
+msgid "Cursor"
+msgstr "Курсор"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1268
+msgid "Tema do cursor"
+msgstr "Тема курсора"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1269
+msgid "Tamanho do cursor"
+msgstr "Размер курсора"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1270
+msgid "Nos apps já abertos o cursor muda no próximo login."
+msgstr "В уже открытых приложениях курсор сменится при следующем входе."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1271
+msgid "Fonte da interface"
+msgstr "Шрифт интерфейса"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1273
+msgid "Fonte"
+msgstr "Шрифт"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1274
+msgid "Tamanho"
+msgstr "Размер"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1278
+msgid "Papel de parede"
+msgstr "Обои"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1279
+msgid "Como mostrar"
+msgstr "Как показывать"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1282
+msgid "Pasta das imagens"
+msgstr "Папка с изображениями"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1283
+msgid "Uma imagem da pasta, sorteada, troca sozinha de tempos em tempos."
+msgstr "Случайное изображение из папки время от времени меняется само."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1285
+msgid "Trocar a cada"
+msgstr "Менять каждые"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1287
+msgid "Imagem"
+msgstr "Изображение"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1288
+msgid "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+msgstr "Изображения из voidbr-wallpapers и ~/.local/share/backgrounds."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1290
+msgid "📂 Escolher outra imagem…"
+msgstr "📂 Выбрать другое изображение…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1294
+msgid "Ajuste na tela"
+msgstr "Размещение на экране"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1295
+msgid "Como a imagem ocupa a tela quando o tamanho não bate."
+msgstr "Как изображение занимает экран, если размер не совпадает."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1296
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "Действует для всех рабочих столов и всех мониторов."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1307
+msgid "Teclado"
+msgstr "Клавиатура"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1308
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ Раскладка клавиатуры — системная, та же, что в терминале и на экране входа: меняется на вкладке 🌐 Язык и регион."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Num Lock ligado ao entrar"
+msgstr "Num Lock включён при входе"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Vale no próximo login."
+msgstr "Начнёт действовать при следующем входе."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1311
+msgid "Velocidade de repetição"
+msgstr "Скорость повтора"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1312
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "Сколько раз в секунду повторяется удерживаемая клавиша."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1313
+msgid "Espera antes de repetir"
+msgstr "Задержка перед повтором"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1314
 msgid "Touchpad"
 msgstr "Тачпад"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:506
-msgid "Rolagem natural"
-msgstr "Естественная прокрутка"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:507
-msgid "o conteúdo acompanha o dedo, como no celular"
-msgstr "содержимое следует за пальцем, как на телефоне"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:508
+#: usr/local/bin/voidbr-hyprland-tweaks:1315
 msgid "Toque para clicar"
 msgstr "Касание для щелчка"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:509
+#: usr/local/bin/voidbr-hyprland-tweaks:1316
 msgid "um toque leve no touchpad vale como clique"
 msgstr "лёгкое касание тачпада считается щелчком"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:510
-msgid "O teclado vem do sistema: troque na aba 🌐 Idioma e região."
-msgstr "Раскладка берётся из системы: измените её на вкладке 🌐 Язык и регион."
+#: usr/local/bin/voidbr-hyprland-tweaks:1317
+msgid "Rolagem natural"
+msgstr "Естественная прокрутка"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:551
+#: usr/local/bin/voidbr-hyprland-tweaks:1318
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "Содержимое движется за пальцами, как на телефоне."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1319
+msgid "Desligar enquanto digita"
+msgstr "Отключать при наборе текста"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1320
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "Защищает от случайных нажатий ладонью."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1321
+msgid "Mouse e touchpad"
+msgstr "Мышь и тачпад"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1322
+msgid "Rolagem natural no mouse"
+msgstr "Естественная прокрутка мыши"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1323
+msgid "Velocidade do ponteiro"
+msgstr "Скорость указателя"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1324
+msgid "0 é o padrão."
+msgstr "0 — значение по умолчанию."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1328
+msgid "Áreas de trabalho"
+msgstr "Рабочие столы"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1329
+msgid "Sempre na barra"
+msgstr "Всегда на панели"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1330
+msgid "Quantas áreas aparecem fixas na barra, mesmo vazias. As outras surgem quando forem usadas."
+msgstr "Сколько рабочих столов всегда на панели, даже пустых. Остальные появляются при использовании."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1332
+msgid "Super+1…0 vai para a área; Super+Shift+1…0 leva a janela junto. Super+rolagem do mouse passa de uma para outra."
+msgstr "Super+1…0 — перейти на стол; Super+Shift+1…0 — перенести туда окно. Super+колесо мыши переключает столы по очереди."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1431
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ Текущие настройки загружены."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:560
+#: usr/local/bin/voidbr-hyprland-tweaks:1449
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ Значения VoidBR по умолчанию загружены. Нажмите ✅ Применить."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:564
+#: usr/local/bin/voidbr-hyprland-tweaks:1454
 msgid "🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."
 msgstr "🔵 Значения Hyprland по умолчанию загружены. Нажмите ✅ Применить."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:576
-#, python-format
-msgid " — o resto foi aplicado: %s."
-msgstr " — остальное применено: %s."
+#: usr/local/bin/voidbr-hyprland-tweaks:1490
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ Ничего не изменилось."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:578
+#: usr/local/bin/voidbr-hyprland-tweaks:1493
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ Применено: %s."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:580
-msgid "ℹ️ Nada mudou."
-msgstr "ℹ️ Ничего не изменилось."
+#: usr/local/bin/voidbr-hyprland-tweaks:1497
+msgid "Imagem do papel de parede"
+msgstr "Изображение для обоев"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:616
+#: usr/local/bin/voidbr-hyprland-tweaks:1499
+msgid "Imagens"
+msgstr "Изображения"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1560
 msgid ""
 "Ajustes do VoidBR no Hyprland:\n"
-"aparência, touchpad,\n"
+"janelas, barra em ilha, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 msgstr ""
 "Настройки VoidBR для Hyprland:\n"
-"внешний вид, тачпад,\n"
+"окна, панель-остров, внешний вид,\n"
+"обои, клавиатура, рабочие столы,\n"
 "язык и экран входа."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:645
-msgid "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
-msgstr "Использование: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
+#: usr/local/bin/voidbr-hyprland-tweaks:1589
+msgid "Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"
+msgstr "Использование: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"

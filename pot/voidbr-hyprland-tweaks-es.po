@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-hyprland-tweaks\n"
-"POT-Creation-Date: 2026-12-13 17:58-0400\n"
-"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"POT-Creation-Date: 2026-12-15 23:55-0400\n"
+"PO-Revision-Date: 2026-12-15 23:55-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: es <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: es\n"
@@ -14,276 +14,622 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:83
+#: usr/local/bin/voidbr-hyprland-tweaks:124
+msgid "Trocar sozinho (imagens de uma pasta)"
+msgstr "Cambiar solo (imágenes de una carpeta)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:125
+msgid "Uma imagem fixa"
+msgstr "Una imagen fija"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Preencher (corta as sobras)"
+msgstr "Rellenar (recorta lo que sobra)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Caber (sem cortar)"
+msgstr "Ajustar (sin recortar)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Esticar"
+msgstr "Estirar"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Lado a lado"
+msgstr "Lado a lado"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:144
 msgid "VoidBR (degradê ciano e verde)"
 msgstr "VoidBR (degradado cian y verde)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:85
+#: usr/local/bin/voidbr-hyprland-tweaks:146
 msgid "Branco (padrão do Hyprland)"
 msgstr "Blanco (predeterminado de Hyprland)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:86
+#: usr/local/bin/voidbr-hyprland-tweaks:147
 msgid "Azul Tokyo Night"
 msgstr "Azul Tokyo Night"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:87
+#: usr/local/bin/voidbr-hyprland-tweaks:148
 msgid "Ciano"
 msgstr "Cian"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:88
+#: usr/local/bin/voidbr-hyprland-tweaks:149
 msgid "Verde"
 msgstr "Verde"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:89
+#: usr/local/bin/voidbr-hyprland-tweaks:150
 msgid "Lilás"
 msgstr "Lila"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:90
+#: usr/local/bin/voidbr-hyprland-tweaks:151
 msgid "Laranja"
 msgstr "Naranja"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:91
+#: usr/local/bin/voidbr-hyprland-tweaks:152
 msgid "Vermelho"
 msgstr "Rojo"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:92
+#: usr/local/bin/voidbr-hyprland-tweaks:153
 msgid "Espiral (divide a tela ao meio)"
 msgstr "Espiral (divide la pantalla a la mitad)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:93
+#: usr/local/bin/voidbr-hyprland-tweaks:154
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "Maestro (una principal y una pila)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:94
+#: usr/local/bin/voidbr-hyprland-tweaks:155
 msgid "Rolagem (colunas lado a lado)"
 msgstr "Desplazamiento (columnas lado a lado)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:205
-msgid "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."
-msgstr "-- Generado por VoidBR Hyprland Tweaks. No lo edites: usa la aplicación."
+#: usr/local/bin/voidbr-hyprland-tweaks:157
+msgid "Ilha VoidBR (flutuante, cantos arredondados)"
+msgstr "Isla VoidBR (flotante, esquinas redondeadas)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço entre janelas"
-msgstr "espacio entre ventanas"
+#: usr/local/bin/voidbr-hyprland-tweaks:158
+msgid "Inteira (de ponta a ponta, colada na borda)"
+msgstr "Completa (de punta a punta, pegada al borde)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço até a borda da tela"
-msgstr "espacio hasta el borde de la pantalla"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Em cima"
+msgstr "Arriba"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "borda"
-msgstr "borde"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Embaixo"
+msgstr "Abajo"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cantos"
-msgstr "esquinas"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "Título da janela"
+msgstr "Título de la ventana"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cor da borda"
-msgstr "color del borde"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "nome da janela em foco no meio da barra"
+msgstr "nombre de la ventana enfocada en el centro de la barra"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "layout"
-msgstr "disposición"
+#: usr/local/bin/voidbr-hyprland-tweaks:165
+msgid "Botão de aplicativos"
+msgstr "Botón de aplicaciones"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "desfoque"
-msgstr "desenfoque"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "Botão de atalhos"
+msgstr "Botón de atajos"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "sombra"
-msgstr "sombra"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "lista dos atalhos (Super+F1)"
+msgstr "lista de atajos (Super+F1)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "animações"
-msgstr "animaciones"
+#: usr/local/bin/voidbr-hyprland-tweaks:167
+msgid "Volume e microfone"
+msgstr "Volumen y micrófono"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "rolagem natural"
-msgstr "desplazamiento natural"
+#: usr/local/bin/voidbr-hyprland-tweaks:169
+msgid "Memória"
+msgstr "Memoria"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:274
-msgid "toque para clicar"
-msgstr "tocar para hacer clic"
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "Bateria"
+msgstr "Batería"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:313
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "só aparece em notebook"
+msgstr "solo aparece en portátiles"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:171
+msgid "Relógio e calendário"
+msgstr "Reloj y calendario"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:172
+msgid "Rede"
+msgstr "Red"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "Bandeja"
+msgstr "Bandeja"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "rede, Bluetooth, pendrives e apps em segundo plano"
+msgstr "red, Bluetooth, memorias USB y apps en segundo plano"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:398
+msgid "O Hyprland recusou a configuração e nada foi mudado:\n"
+msgstr "Hyprland rechazó la configuración y no se cambió nada:\n"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "janelas"
+msgstr "ventanas"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "barra"
+msgstr "barra"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "aparência"
+msgstr "apariencia"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "papel de parede"
+msgstr "fondo de pantalla"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "teclado"
+msgstr "teclado"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "touchpad"
+msgstr "touchpad"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:891
+msgid "áreas de trabalho"
+msgstr "áreas de trabajo"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:901
+msgid "Gravando e recarregando o Hyprland…"
+msgstr "Guardando y recargando Hyprland…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:907
+msgid "Aparência…"
+msgstr "Apariencia…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:918
+msgid "Barra…"
+msgstr "Barra…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:936
+msgid "Papel de parede…"
+msgstr "Fondo de pantalla…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:954
+#, python-format
+msgid "%s (atual)"
+msgstr "%s (actual)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:996
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Reducir la fuente (Ctrl -)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:314
+#: usr/local/bin/voidbr-hyprland-tweaks:997
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Tamaño normal (Ctrl 0)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:315
+#: usr/local/bin/voidbr-hyprland-tweaks:998
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Aumentar la fuente (Ctrl +)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:323
+#: usr/local/bin/voidbr-hyprland-tweaks:1006
+msgid "📝 Editar o config do Hyprland"
+msgstr "📝 Editar el config de Hyprland"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1007
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ Acerca de / Créditos"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:349
-msgid "Aparência, touchpad, idioma e tela de login"
-msgstr "Apariencia, touchpad, idioma y pantalla de inicio de sesión"
+#: usr/local/bin/voidbr-hyprland-tweaks:1035
+msgid "Janelas, barra em ilha, aparência, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
+msgstr "Ventanas, barra en isla, apariencia, fondo de pantalla, teclado, áreas de trabajo, idioma y pantalla de inicio de sesión"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:357
+#: usr/local/bin/voidbr-hyprland-tweaks:1043
+msgid "🪟 Janelas"
+msgstr "🪟 Ventanas"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1044
+msgid "🧱 Barra"
+msgstr "🧱 Barra"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1045
 msgid "🎨 Aparência"
 msgstr "🎨 Apariencia"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:358
-msgid "⌨️ Touchpad"
-msgstr "⌨️ Touchpad"
+#: usr/local/bin/voidbr-hyprland-tweaks:1046
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Fondo de pantalla"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:370
+#: usr/local/bin/voidbr-hyprland-tweaks:1047
+msgid "⌨️ Teclado e touchpad"
+msgstr "⌨️ Teclado y touchpad"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1048
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ Áreas de trabajo"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1071
 msgid "🌐 Idioma e região"
 msgstr "🌐 Idioma y región"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:374
+#: usr/local/bin/voidbr-hyprland-tweaks:1075
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "pestaña Idioma y región desactivada: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:386
+#: usr/local/bin/voidbr-hyprland-tweaks:1087
 msgid "🔐 Tela de login"
 msgstr "🔐 Pantalla de inicio de sesión"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:391
+#: usr/local/bin/voidbr-hyprland-tweaks:1092
 #, python-format
 msgid "aba Tela de login desligada: %s"
 msgstr "pestaña Pantalla de inicio de sesión desactivada: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:401
+#: usr/local/bin/voidbr-hyprland-tweaks:1102
 msgid "🔵 Padrão Hyprland"
 msgstr "🔵 Predeterminado de Hyprland"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:404
+#: usr/local/bin/voidbr-hyprland-tweaks:1103
+msgid "Carrega os valores de fábrica do Hyprland (janelas, teclado e touchpad). Barra, tema e papel de parede ficam como estão. Depois clique em ✅ Aplicar."
+msgstr "Carga los valores de fábrica de Hyprland (ventanas, teclado y touchpad). Barra, tema y fondo de pantalla quedan como están. Después haz clic en ✅ Aplicar."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1108
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ Predeterminado de VoidBR"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:407
+#: usr/local/bin/voidbr-hyprland-tweaks:1109
+msgid "Carrega o visual VoidBR completo: janelas, barra em ilha, tema e papel de parede. Depois clique em ✅ Aplicar."
+msgstr "Carga el aspecto completo de VoidBR: ventanas, barra en isla, tema y fondo de pantalla. Después haz clic en ✅ Aplicar."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1114
 msgid "✅ Aplicar"
 msgstr "✅ Aplicar"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:487
+#: usr/local/bin/voidbr-hyprland-tweaks:1216
 msgid "Janelas"
 msgstr "Ventanas"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:488
+#: usr/local/bin/voidbr-hyprland-tweaks:1217
 msgid "Layout"
 msgstr "Disposición"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:489
+#: usr/local/bin/voidbr-hyprland-tweaks:1218
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "cómo las ventanas nuevas reparten el área de trabajo"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:490
+#: usr/local/bin/voidbr-hyprland-tweaks:1219
 msgid "Espaço entre janelas"
 msgstr "Espacio entre ventanas"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:491
+#: usr/local/bin/voidbr-hyprland-tweaks:1220
 msgid "Espaço até a borda da tela"
 msgstr "Espacio hasta el borde de la pantalla"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:492
+#: usr/local/bin/voidbr-hyprland-tweaks:1221
+msgid "Foco segue o mouse"
+msgstr "El foco sigue al ratón"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1222
+msgid "A janela sob o mouse recebe o teclado, sem precisar clicar."
+msgstr "La ventana bajo el ratón recibe el teclado, sin hacer clic."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1223
 msgid "Moldura"
 msgstr "Marco"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:493
+#: usr/local/bin/voidbr-hyprland-tweaks:1224
 msgid "Borda"
 msgstr "Borde"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:494
+#: usr/local/bin/voidbr-hyprland-tweaks:1225
 msgid "Cantos arredondados"
 msgstr "Esquinas redondeadas"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:495
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "Cor da borda"
 msgstr "Color del borde"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:496
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "a borda da janela em foco"
 msgstr "el borde de la ventana enfocada"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:497
+#: usr/local/bin/voidbr-hyprland-tweaks:1228
 msgid "Efeitos"
 msgstr "Efectos"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:498
+#: usr/local/bin/voidbr-hyprland-tweaks:1229
+msgid "Opacidade das janelas sem foco"
+msgstr "Opacidad de las ventanas sin foco"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1230
+msgid "Com 100%, todas ficam sólidas."
+msgstr "Con 100%, todas quedan sólidas."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1231
 msgid "Desfoque"
 msgstr "Desenfoque"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:499
+#: usr/local/bin/voidbr-hyprland-tweaks:1232
 msgid "atrás de janelas transparentes, da barra e dos menus"
 msgstr "detrás de ventanas transparentes, la barra y los menús"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:500
+#: usr/local/bin/voidbr-hyprland-tweaks:1233
 msgid "Sombra nas janelas"
 msgstr "Sombra en las ventanas"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:501
+#: usr/local/bin/voidbr-hyprland-tweaks:1234
 msgid "Animações"
 msgstr "Animaciones"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:505
+#: usr/local/bin/voidbr-hyprland-tweaks:1238
+msgid "Estilo"
+msgstr "Estilo"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1239
+msgid "Estilo da barra"
+msgstr "Estilo de la barra"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1240
+msgid "Ilha VoidBR: flutua afastada da borda, com cantos arredondados."
+msgstr "Isla VoidBR: flota separada del borde, con esquinas redondeadas."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1242
+msgid "Opacidade do fundo"
+msgstr "Opacidad del fondo"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1243
+msgid "100% é o fundo sólido; menos deixa o papel de parede aparecer."
+msgstr "100% es el fondo sólido; menos deja ver el fondo de pantalla."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1245
+msgid "Posição e tamanho"
+msgstr "Posición y tamaño"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1246
+msgid "Posição na tela"
+msgstr "Posición en la pantalla"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1247
+msgid "Altura"
+msgstr "Altura"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1248
+msgid "Módulos"
+msgstr "Módulos"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1252
+msgid "O botão VoidBR, as áreas de trabalho, o botão deste app e o de energia ficam sempre na barra."
+msgstr "El botón VoidBR, las áreas de trabajo, el botón de esta app y el de energía siempre están en la barra."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1257
+msgid "Tema dos aplicativos"
+msgstr "Tema de las aplicaciones"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1259
+msgid "Tema GTK"
+msgstr "Tema GTK"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1260
+msgid "Visual dos apps GTK (Thunar, Firefox, este app…). Vale também para os apps X11 pelo xsettingsd e aparece no nwg-look."
+msgstr "Aspecto de las apps GTK (Thunar, Firefox, esta app…). También vale para las apps X11 mediante xsettingsd y aparece en nwg-look."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1262
+msgid "Preferir modo escuro"
+msgstr "Preferir el modo oscuro"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1263
+msgid "Apps que seguem o sistema (Firefox…) abrem no escuro."
+msgstr "Las apps que siguen al sistema (Firefox…) se abren en oscuro."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1265
+msgid "Ícones"
+msgstr "Iconos"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1266
+msgid "Cursor"
+msgstr "Cursor"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1268
+msgid "Tema do cursor"
+msgstr "Tema del cursor"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1269
+msgid "Tamanho do cursor"
+msgstr "Tamaño del cursor"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1270
+msgid "Nos apps já abertos o cursor muda no próximo login."
+msgstr "En las apps ya abiertas el cursor cambia en el próximo inicio de sesión."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1271
+msgid "Fonte da interface"
+msgstr "Fuente de la interfaz"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1273
+msgid "Fonte"
+msgstr "Fuente"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1274
+msgid "Tamanho"
+msgstr "Tamaño"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1278
+msgid "Papel de parede"
+msgstr "Fondo de pantalla"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1279
+msgid "Como mostrar"
+msgstr "Cómo mostrar"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1282
+msgid "Pasta das imagens"
+msgstr "Carpeta de imágenes"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1283
+msgid "Uma imagem da pasta, sorteada, troca sozinha de tempos em tempos."
+msgstr "Una imagen de la carpeta, al azar, cambia sola de vez en cuando."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1285
+msgid "Trocar a cada"
+msgstr "Cambiar cada"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1287
+msgid "Imagem"
+msgstr "Imagen"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1288
+msgid "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+msgstr "Imágenes de voidbr-wallpapers y de ~/.local/share/backgrounds."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1290
+msgid "📂 Escolher outra imagem…"
+msgstr "📂 Elegir otra imagen…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1294
+msgid "Ajuste na tela"
+msgstr "Ajuste en la pantalla"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1295
+msgid "Como a imagem ocupa a tela quando o tamanho não bate."
+msgstr "Cómo ocupa la imagen la pantalla cuando el tamaño no coincide."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1296
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "Vale para todas las áreas de trabajo y todos los monitores."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1307
+msgid "Teclado"
+msgstr "Teclado"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1308
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ La distribución del teclado es la del sistema, la misma de la terminal y de la pantalla de inicio de sesión: cámbiala en la pestaña 🌐 Idioma y región."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Num Lock ligado ao entrar"
+msgstr "Bloq Num activado al entrar"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Vale no próximo login."
+msgstr "Se aplica en el próximo inicio de sesión."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1311
+msgid "Velocidade de repetição"
+msgstr "Velocidad de repetición"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1312
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "Cuántas veces por segundo se repite la tecla mantenida."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1313
+msgid "Espera antes de repetir"
+msgstr "Espera antes de repetir"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1314
 msgid "Touchpad"
 msgstr "Touchpad"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:506
-msgid "Rolagem natural"
-msgstr "Desplazamiento natural"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:507
-msgid "o conteúdo acompanha o dedo, como no celular"
-msgstr "el contenido sigue al dedo, como en el móvil"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:508
+#: usr/local/bin/voidbr-hyprland-tweaks:1315
 msgid "Toque para clicar"
 msgstr "Tocar para hacer clic"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:509
+#: usr/local/bin/voidbr-hyprland-tweaks:1316
 msgid "um toque leve no touchpad vale como clique"
 msgstr "un toque ligero en el touchpad cuenta como clic"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:510
-msgid "O teclado vem do sistema: troque na aba 🌐 Idioma e região."
-msgstr "El teclado viene del sistema: cámbialo en la pestaña 🌐 Idioma y región."
+#: usr/local/bin/voidbr-hyprland-tweaks:1317
+msgid "Rolagem natural"
+msgstr "Desplazamiento natural"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:551
+#: usr/local/bin/voidbr-hyprland-tweaks:1318
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "El contenido sigue a los dedos, como en el móvil."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1319
+msgid "Desligar enquanto digita"
+msgstr "Desactivar mientras se escribe"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1320
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "Evita clics sin querer con la palma de la mano."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1321
+msgid "Mouse e touchpad"
+msgstr "Ratón y touchpad"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1322
+msgid "Rolagem natural no mouse"
+msgstr "Desplazamiento natural en el ratón"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1323
+msgid "Velocidade do ponteiro"
+msgstr "Velocidad del puntero"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1324
+msgid "0 é o padrão."
+msgstr "0 es el predeterminado."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1328
+msgid "Áreas de trabalho"
+msgstr "Áreas de trabajo"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1329
+msgid "Sempre na barra"
+msgstr "Siempre en la barra"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1330
+msgid "Quantas áreas aparecem fixas na barra, mesmo vazias. As outras surgem quando forem usadas."
+msgstr "Cuántas áreas aparecen fijas en la barra, aunque estén vacías. Las demás surgen cuando se usan."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1332
+msgid "Super+1…0 vai para a área; Super+Shift+1…0 leva a janela junto. Super+rolagem do mouse passa de uma para outra."
+msgstr "Super+1…0 va al área; Super+Shift+1…0 lleva la ventana con ella. Super+rueda del ratón pasa de una a otra."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1431
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ Configuración actual cargada."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:560
+#: usr/local/bin/voidbr-hyprland-tweaks:1449
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ Valores predeterminados de VoidBR cargados. Haga clic en ✅ Aplicar."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:564
+#: usr/local/bin/voidbr-hyprland-tweaks:1454
 msgid "🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."
 msgstr "🔵 Valores predeterminados de Hyprland cargados. Haz clic en ✅ Aplicar."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:576
-#, python-format
-msgid " — o resto foi aplicado: %s."
-msgstr " — el resto se aplicó: %s."
+#: usr/local/bin/voidbr-hyprland-tweaks:1490
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ No cambió nada."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:578
+#: usr/local/bin/voidbr-hyprland-tweaks:1493
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ Aplicado: %s."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:580
-msgid "ℹ️ Nada mudou."
-msgstr "ℹ️ No cambió nada."
+#: usr/local/bin/voidbr-hyprland-tweaks:1497
+msgid "Imagem do papel de parede"
+msgstr "Imagen del fondo de pantalla"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:616
+#: usr/local/bin/voidbr-hyprland-tweaks:1499
+msgid "Imagens"
+msgstr "Imágenes"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1560
 msgid ""
 "Ajustes do VoidBR no Hyprland:\n"
-"aparência, touchpad,\n"
+"janelas, barra em ilha, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 msgstr ""
 "Ajustes de VoidBR en Hyprland:\n"
-"apariencia, touchpad,\n"
+"ventanas, barra en isla, apariencia,\n"
+"fondo de pantalla, teclado, áreas de trabajo,\n"
 "idioma y pantalla de inicio de sesión."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:645
-msgid "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
-msgstr "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
+#: usr/local/bin/voidbr-hyprland-tweaks:1589
+msgid "Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"
+msgstr "Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"

@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-hyprland-tweaks\n"
-"POT-Creation-Date: 2026-12-13 17:58-0400\n"
-"PO-Revision-Date: 2026-12-13 17:58-0400\n"
+"POT-Creation-Date: 2026-12-15 23:55-0400\n"
+"PO-Revision-Date: 2026-12-15 23:55-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: ko\n"
@@ -14,276 +14,622 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:83
+#: usr/local/bin/voidbr-hyprland-tweaks:124
+msgid "Trocar sozinho (imagens de uma pasta)"
+msgstr "자동으로 바꾸기(폴더의 이미지)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:125
+msgid "Uma imagem fixa"
+msgstr "고정 이미지"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Preencher (corta as sobras)"
+msgstr "채우기 (넘치는 부분 자름)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:126
+msgid "Caber (sem cortar)"
+msgstr "맞추기 (자르지 않음)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Esticar"
+msgstr "늘이기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:127
+msgid "Lado a lado"
+msgstr "나란히"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:144
 msgid "VoidBR (degradê ciano e verde)"
 msgstr "VoidBR (청록과 초록 그라데이션)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:85
+#: usr/local/bin/voidbr-hyprland-tweaks:146
 msgid "Branco (padrão do Hyprland)"
 msgstr "흰색 (Hyprland 기본값)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:86
+#: usr/local/bin/voidbr-hyprland-tweaks:147
 msgid "Azul Tokyo Night"
 msgstr "Tokyo Night 파랑"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:87
+#: usr/local/bin/voidbr-hyprland-tweaks:148
 msgid "Ciano"
 msgstr "청록"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:88
+#: usr/local/bin/voidbr-hyprland-tweaks:149
 msgid "Verde"
 msgstr "초록"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:89
+#: usr/local/bin/voidbr-hyprland-tweaks:150
 msgid "Lilás"
 msgstr "라일락"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:90
+#: usr/local/bin/voidbr-hyprland-tweaks:151
 msgid "Laranja"
 msgstr "주황"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:91
+#: usr/local/bin/voidbr-hyprland-tweaks:152
 msgid "Vermelho"
 msgstr "빨강"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:92
+#: usr/local/bin/voidbr-hyprland-tweaks:153
 msgid "Espiral (divide a tela ao meio)"
 msgstr "나선 (화면을 반으로 나눔)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:93
+#: usr/local/bin/voidbr-hyprland-tweaks:154
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "마스터 (주 창 하나와 스택)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:94
+#: usr/local/bin/voidbr-hyprland-tweaks:155
 msgid "Rolagem (colunas lado a lado)"
 msgstr "스크롤 (열을 나란히)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:205
-msgid "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."
-msgstr "-- VoidBR Hyprland Tweaks가 생성함. 편집하지 말고 앱을 사용하세요."
+#: usr/local/bin/voidbr-hyprland-tweaks:157
+msgid "Ilha VoidBR (flutuante, cantos arredondados)"
+msgstr "VoidBR 아일랜드 (떠 있는 형태, 둥근 모서리)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço entre janelas"
-msgstr "창 사이 간격"
+#: usr/local/bin/voidbr-hyprland-tweaks:158
+msgid "Inteira (de ponta a ponta, colada na borda)"
+msgstr "전체 너비 (끝에서 끝까지, 가장자리에 붙음)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:270
-msgid "espaço até a borda da tela"
-msgstr "화면 가장자리까지의 간격"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Em cima"
+msgstr "위"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "borda"
-msgstr "테두리"
+#: usr/local/bin/voidbr-hyprland-tweaks:159
+msgid "Embaixo"
+msgstr "아래"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cantos"
-msgstr "모서리"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "Título da janela"
+msgstr "창 제목"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:271
-msgid "cor da borda"
-msgstr "테두리 색"
+#: usr/local/bin/voidbr-hyprland-tweaks:163
+msgid "nome da janela em foco no meio da barra"
+msgstr "포커스된 창 이름을 바 가운데에"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "layout"
-msgstr "레이아웃"
+#: usr/local/bin/voidbr-hyprland-tweaks:165
+msgid "Botão de aplicativos"
+msgstr "앱 버튼"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "desfoque"
-msgstr "흐림"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "Botão de atalhos"
+msgstr "단축키 버튼"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:272
-msgid "sombra"
-msgstr "그림자"
+#: usr/local/bin/voidbr-hyprland-tweaks:166
+msgid "lista dos atalhos (Super+F1)"
+msgstr "단축키 목록 (Super+F1)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "animações"
-msgstr "애니메이션"
+#: usr/local/bin/voidbr-hyprland-tweaks:167
+msgid "Volume e microfone"
+msgstr "볼륨과 마이크"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:273
-msgid "rolagem natural"
-msgstr "자연스러운 스크롤"
+#: usr/local/bin/voidbr-hyprland-tweaks:169
+msgid "Memória"
+msgstr "메모리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:274
-msgid "toque para clicar"
-msgstr "탭하여 클릭"
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "Bateria"
+msgstr "배터리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:313
+#: usr/local/bin/voidbr-hyprland-tweaks:170
+msgid "só aparece em notebook"
+msgstr "노트북에서만 보임"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:171
+msgid "Relógio e calendário"
+msgstr "시계와 달력"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:172
+msgid "Rede"
+msgstr "네트워크"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "Bandeja"
+msgstr "트레이"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:173
+msgid "rede, Bluetooth, pendrives e apps em segundo plano"
+msgstr "네트워크, 블루투스, USB 드라이브, 백그라운드 앱"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:398
+msgid "O Hyprland recusou a configuração e nada foi mudado:\n"
+msgstr "Hyprland가 설정을 거부하여 아무것도 바꾸지 않았습니다:\n"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "janelas"
+msgstr "창"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "barra"
+msgstr "바"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:889
+msgid "aparência"
+msgstr "모양"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "papel de parede"
+msgstr "배경 화면"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "teclado"
+msgstr "키보드"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:890
+msgid "touchpad"
+msgstr "터치패드"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:891
+msgid "áreas de trabalho"
+msgstr "작업 공간"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:901
+msgid "Gravando e recarregando o Hyprland…"
+msgstr "Hyprland를 저장하고 다시 불러오는 중…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:907
+msgid "Aparência…"
+msgstr "모양…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:918
+msgid "Barra…"
+msgstr "바…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:936
+msgid "Papel de parede…"
+msgstr "배경 화면…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:954
+#, python-format
+msgid "%s (atual)"
+msgstr "%s (현재)"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:996
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "글꼴 작게 (Ctrl -)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:314
+#: usr/local/bin/voidbr-hyprland-tweaks:997
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "기본 크기 (Ctrl 0)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:315
+#: usr/local/bin/voidbr-hyprland-tweaks:998
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "글꼴 크게 (Ctrl +)"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:323
+#: usr/local/bin/voidbr-hyprland-tweaks:1006
+msgid "📝 Editar o config do Hyprland"
+msgstr "📝 Hyprland config 편집"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1007
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ 정보 / 만든 사람"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:349
-msgid "Aparência, touchpad, idioma e tela de login"
-msgstr "모양, 터치패드, 언어, 로그인 화면"
+#: usr/local/bin/voidbr-hyprland-tweaks:1035
+msgid "Janelas, barra em ilha, aparência, papel de parede, teclado, áreas de trabalho, idioma e tela de login"
+msgstr "창, 섬 모양 바, 모양, 배경 화면, 키보드, 작업 공간, 언어 및 로그인 화면"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:357
+#: usr/local/bin/voidbr-hyprland-tweaks:1043
+msgid "🪟 Janelas"
+msgstr "🪟 창"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1044
+msgid "🧱 Barra"
+msgstr "🧱 바"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1045
 msgid "🎨 Aparência"
 msgstr "🎨 모양"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:358
-msgid "⌨️ Touchpad"
-msgstr "⌨️ 터치패드"
+#: usr/local/bin/voidbr-hyprland-tweaks:1046
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ 배경 화면"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:370
+#: usr/local/bin/voidbr-hyprland-tweaks:1047
+msgid "⌨️ Teclado e touchpad"
+msgstr "⌨️ 키보드와 터치패드"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1048
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ 작업 공간"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1071
 msgid "🌐 Idioma e região"
 msgstr "🌐 언어 및 지역"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:374
+#: usr/local/bin/voidbr-hyprland-tweaks:1075
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "언어 및 지역 탭 꺼짐: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:386
+#: usr/local/bin/voidbr-hyprland-tweaks:1087
 msgid "🔐 Tela de login"
 msgstr "🔐 로그인 화면"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:391
+#: usr/local/bin/voidbr-hyprland-tweaks:1092
 #, python-format
 msgid "aba Tela de login desligada: %s"
 msgstr "로그인 화면 탭 비활성화: %s"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:401
+#: usr/local/bin/voidbr-hyprland-tweaks:1102
 msgid "🔵 Padrão Hyprland"
 msgstr "🔵 Hyprland 기본값"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:404
+#: usr/local/bin/voidbr-hyprland-tweaks:1103
+msgid "Carrega os valores de fábrica do Hyprland (janelas, teclado e touchpad). Barra, tema e papel de parede ficam como estão. Depois clique em ✅ Aplicar."
+msgstr "Hyprland 기본값(창, 키보드, 터치패드)을 불러옵니다. 바, 테마, 배경 화면은 그대로입니다. 그다음 ✅ 적용을 누르세요."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1108
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ VoidBR 기본값"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:407
+#: usr/local/bin/voidbr-hyprland-tweaks:1109
+msgid "Carrega o visual VoidBR completo: janelas, barra em ilha, tema e papel de parede. Depois clique em ✅ Aplicar."
+msgstr "VoidBR 모양 전체를 불러옵니다: 창, 섬 모양 바, 테마, 배경 화면. 그다음 ✅ 적용을 누르세요."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1114
 msgid "✅ Aplicar"
 msgstr "✅ 적용"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:487
+#: usr/local/bin/voidbr-hyprland-tweaks:1216
 msgid "Janelas"
 msgstr "창"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:488
+#: usr/local/bin/voidbr-hyprland-tweaks:1217
 msgid "Layout"
 msgstr "레이아웃"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:489
+#: usr/local/bin/voidbr-hyprland-tweaks:1218
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "새 창이 작업 공간을 나누는 방식"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:490
+#: usr/local/bin/voidbr-hyprland-tweaks:1219
 msgid "Espaço entre janelas"
 msgstr "창 사이 간격"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:491
+#: usr/local/bin/voidbr-hyprland-tweaks:1220
 msgid "Espaço até a borda da tela"
 msgstr "화면 가장자리까지의 간격"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:492
+#: usr/local/bin/voidbr-hyprland-tweaks:1221
+msgid "Foco segue o mouse"
+msgstr "포커스가 마우스를 따라감"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1222
+msgid "A janela sob o mouse recebe o teclado, sem precisar clicar."
+msgstr "클릭하지 않아도 마우스 아래 창이 키보드 입력을 받습니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1223
 msgid "Moldura"
 msgstr "테두리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:493
+#: usr/local/bin/voidbr-hyprland-tweaks:1224
 msgid "Borda"
 msgstr "테두리 두께"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:494
+#: usr/local/bin/voidbr-hyprland-tweaks:1225
 msgid "Cantos arredondados"
 msgstr "둥근 모서리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:495
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "Cor da borda"
 msgstr "테두리 색"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:496
+#: usr/local/bin/voidbr-hyprland-tweaks:1227
 msgid "a borda da janela em foco"
 msgstr "포커스된 창의 테두리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:497
+#: usr/local/bin/voidbr-hyprland-tweaks:1228
 msgid "Efeitos"
 msgstr "효과"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:498
+#: usr/local/bin/voidbr-hyprland-tweaks:1229
+msgid "Opacidade das janelas sem foco"
+msgstr "포커스가 없는 창의 불투명도"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1230
+msgid "Com 100%, todas ficam sólidas."
+msgstr "100%면 모두 불투명합니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1231
 msgid "Desfoque"
 msgstr "흐림"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:499
+#: usr/local/bin/voidbr-hyprland-tweaks:1232
 msgid "atrás de janelas transparentes, da barra e dos menus"
 msgstr "투명한 창, 바, 메뉴 뒤"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:500
+#: usr/local/bin/voidbr-hyprland-tweaks:1233
 msgid "Sombra nas janelas"
 msgstr "창 그림자"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:501
+#: usr/local/bin/voidbr-hyprland-tweaks:1234
 msgid "Animações"
 msgstr "애니메이션"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:505
+#: usr/local/bin/voidbr-hyprland-tweaks:1238
+msgid "Estilo"
+msgstr "스타일"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1239
+msgid "Estilo da barra"
+msgstr "바 스타일"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1240
+msgid "Ilha VoidBR: flutua afastada da borda, com cantos arredondados."
+msgstr "VoidBR 섬: 가장자리에서 떨어져 떠 있고 모서리가 둥급니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1242
+msgid "Opacidade do fundo"
+msgstr "배경 불투명도"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1243
+msgid "100% é o fundo sólido; menos deixa o papel de parede aparecer."
+msgstr "100%는 불투명한 배경이고, 낮추면 배경 화면이 비칩니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1245
+msgid "Posição e tamanho"
+msgstr "위치와 크기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1246
+msgid "Posição na tela"
+msgstr "화면 위치"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1247
+msgid "Altura"
+msgstr "높이"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1248
+msgid "Módulos"
+msgstr "모듈"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1252
+msgid "O botão VoidBR, as áreas de trabalho, o botão deste app e o de energia ficam sempre na barra."
+msgstr "VoidBR 버튼, 작업 공간, 이 앱의 버튼, 전원 버튼은 항상 바에 있습니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1257
+msgid "Tema dos aplicativos"
+msgstr "앱 테마"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1259
+msgid "Tema GTK"
+msgstr "GTK 테마"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1260
+msgid "Visual dos apps GTK (Thunar, Firefox, este app…). Vale também para os apps X11 pelo xsettingsd e aparece no nwg-look."
+msgstr "GTK 앱(Thunar, Firefox, 이 앱…)의 모양입니다. xsettingsd를 통해 X11 앱에도 적용되고 nwg-look에도 보입니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1262
+msgid "Preferir modo escuro"
+msgstr "어두운 모드 선호"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1263
+msgid "Apps que seguem o sistema (Firefox…) abrem no escuro."
+msgstr "시스템을 따르는 앱(Firefox…)이 어둡게 열립니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1265
+msgid "Ícones"
+msgstr "아이콘"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1266
+msgid "Cursor"
+msgstr "커서"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1268
+msgid "Tema do cursor"
+msgstr "커서 테마"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1269
+msgid "Tamanho do cursor"
+msgstr "커서 크기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1270
+msgid "Nos apps já abertos o cursor muda no próximo login."
+msgstr "이미 열린 앱에서는 다음 로그인 때 커서가 바뀝니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1271
+msgid "Fonte da interface"
+msgstr "인터페이스 글꼴"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1273
+msgid "Fonte"
+msgstr "글꼴"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1274
+msgid "Tamanho"
+msgstr "크기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1278
+msgid "Papel de parede"
+msgstr "배경 화면"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1279
+msgid "Como mostrar"
+msgstr "표시 방법"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1282
+msgid "Pasta das imagens"
+msgstr "이미지 폴더"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1283
+msgid "Uma imagem da pasta, sorteada, troca sozinha de tempos em tempos."
+msgstr "폴더에서 무작위로 고른 이미지가 때때로 자동으로 바뀝니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1285
+msgid "Trocar a cada"
+msgstr "바꾸는 간격"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1287
+msgid "Imagem"
+msgstr "이미지"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1288
+msgid "Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."
+msgstr "voidbr-wallpapers와 ~/.local/share/backgrounds의 이미지."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1290
+msgid "📂 Escolher outra imagem…"
+msgstr "📂 다른 이미지 선택…"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1294
+msgid "Ajuste na tela"
+msgstr "화면 맞춤"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1295
+msgid "Como a imagem ocupa a tela quando o tamanho não bate."
+msgstr "이미지 크기가 맞지 않을 때 화면을 채우는 방식입니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1296
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "모든 작업 공간과 모든 모니터에 적용됩니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1307
+msgid "Teclado"
+msgstr "키보드"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1308
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ 키보드 배열은 시스템 설정으로, 터미널과 로그인 화면과 같습니다. 🌐 언어 및 지역 탭에서 바꾸세요."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Num Lock ligado ao entrar"
+msgstr "로그인 시 Num Lock 켜기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1310
+msgid "Vale no próximo login."
+msgstr "다음 로그인부터 적용됩니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1311
+msgid "Velocidade de repetição"
+msgstr "반복 속도"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1312
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "누르고 있는 키가 1초에 반복되는 횟수입니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1313
+msgid "Espera antes de repetir"
+msgstr "반복 전 대기 시간"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1314
 msgid "Touchpad"
 msgstr "터치패드"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:506
-msgid "Rolagem natural"
-msgstr "자연스러운 스크롤"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:507
-msgid "o conteúdo acompanha o dedo, como no celular"
-msgstr "휴대폰처럼 내용이 손가락을 따라 움직임"
-
-#: usr/local/bin/voidbr-hyprland-tweaks:508
+#: usr/local/bin/voidbr-hyprland-tweaks:1315
 msgid "Toque para clicar"
 msgstr "탭하여 클릭"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:509
+#: usr/local/bin/voidbr-hyprland-tweaks:1316
 msgid "um toque leve no touchpad vale como clique"
 msgstr "터치패드를 가볍게 두드리면 클릭으로 처리"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:510
-msgid "O teclado vem do sistema: troque na aba 🌐 Idioma e região."
-msgstr "키보드는 시스템 설정을 따릅니다. 🌐 언어 및 지역 탭에서 바꾸세요."
+#: usr/local/bin/voidbr-hyprland-tweaks:1317
+msgid "Rolagem natural"
+msgstr "자연스러운 스크롤"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:551
+#: usr/local/bin/voidbr-hyprland-tweaks:1318
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "휴대폰처럼 내용이 손가락을 따라 움직입니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1319
+msgid "Desligar enquanto digita"
+msgstr "입력 중에는 끄기"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1320
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "손바닥으로 잘못 클릭하는 것을 막습니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1321
+msgid "Mouse e touchpad"
+msgstr "마우스와 터치패드"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1322
+msgid "Rolagem natural no mouse"
+msgstr "마우스 자연스러운 스크롤"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1323
+msgid "Velocidade do ponteiro"
+msgstr "포인터 속도"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1324
+msgid "0 é o padrão."
+msgstr "0이 기본값입니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1328
+msgid "Áreas de trabalho"
+msgstr "작업 공간"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1329
+msgid "Sempre na barra"
+msgstr "항상 바에 표시"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1330
+msgid "Quantas áreas aparecem fixas na barra, mesmo vazias. As outras surgem quando forem usadas."
+msgstr "비어 있어도 바에 고정할 작업 공간 수입니다. 나머지는 사용할 때 나타납니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1332
+msgid "Super+1…0 vai para a área; Super+Shift+1…0 leva a janela junto. Super+rolagem do mouse passa de uma para outra."
+msgstr "Super+1…0은 작업 공간으로 이동하고, Super+Shift+1…0은 창을 함께 옮깁니다. Super+마우스 휠로 차례로 넘어갑니다."
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1431
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ 현재 설정을 불러왔습니다."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:560
+#: usr/local/bin/voidbr-hyprland-tweaks:1449
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ VoidBR 기본값을 불러왔습니다. ✅ 적용을 누르세요."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:564
+#: usr/local/bin/voidbr-hyprland-tweaks:1454
 msgid "🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."
 msgstr "🔵 Hyprland 기본값을 불러왔습니다. ✅ 적용을 누르세요."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:576
-#, python-format
-msgid " — o resto foi aplicado: %s."
-msgstr " — 나머지는 적용했습니다: %s."
+#: usr/local/bin/voidbr-hyprland-tweaks:1490
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ 바뀐 것이 없습니다."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:578
+#: usr/local/bin/voidbr-hyprland-tweaks:1493
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ 적용됨: %s."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:580
-msgid "ℹ️ Nada mudou."
-msgstr "ℹ️ 바뀐 것이 없습니다."
+#: usr/local/bin/voidbr-hyprland-tweaks:1497
+msgid "Imagem do papel de parede"
+msgstr "배경 화면 이미지"
 
-#: usr/local/bin/voidbr-hyprland-tweaks:616
+#: usr/local/bin/voidbr-hyprland-tweaks:1499
+msgid "Imagens"
+msgstr "이미지"
+
+#: usr/local/bin/voidbr-hyprland-tweaks:1560
 msgid ""
 "Ajustes do VoidBR no Hyprland:\n"
-"aparência, touchpad,\n"
+"janelas, barra em ilha, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e tela de login."
 msgstr ""
-"Hyprland용 VoidBR 조정:\n"
-"모양, 터치패드,\n"
+"Hyprland의 VoidBR 설정:\n"
+"창, 섬 모양 바, 모양,\n"
+"배경 화면, 키보드, 작업 공간,\n"
 "언어 및 로그인 화면."
 
-#: usr/local/bin/voidbr-hyprland-tweaks:645
-msgid "Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
-msgstr "사용법: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"
+#: usr/local/bin/voidbr-hyprland-tweaks:1589
+msgid "Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"
+msgstr "사용법: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"

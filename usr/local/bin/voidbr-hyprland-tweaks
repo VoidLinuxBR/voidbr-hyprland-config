@@ -3,7 +3,7 @@
 #
 #   voidbr-hyprland-tweaks
 #   Created: dom 13 dez 2026 18:11:20 -04
-#   Altered: ter 15 dez 2026 12:54:18 -04
+#   Altered: ter 15 dez 2026 23:58:33 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -27,6 +27,13 @@
 #     barra de status.
 #     "↩️ Padrão VoidBR" e "🔵 Padrão Hyprland" marcam o modo ao Aplicar
 #     (antes de gravar; ao sair do modo Usuário, a configuração dele é guardada).
+#   - v2.0 (2026-12-16): As mesmas abas dos outros voidbr-*-tweaks: 🪟 Janelas
+#     (o que era a aba Aparência, mais foco segue o mouse e transparência das
+#     janelas sem foco), 🧱 Barra (Waybar em ilha ou inteira, posição, altura,
+#     transparência e módulos), 🎨 Aparência (GTK, ícones, cursor, fonte),
+#     🖼️ Papel de parede (hyprpaper: imagens de uma pasta trocando sozinhas ou
+#     uma imagem fixa), ⌨️ Teclado e touchpad (Num Lock, repetição, touchpad e
+#     mouse) e 🗂️ Áreas de trabalho (quantas ficam sempre na barra).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -49,22 +56,35 @@
 #   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ##############################################################################
 """
-VoidBR Hyprland Tweaks - ajustes do VoidBR no Hyprland: aparência, touchpad,
-idioma e região do sistema e tela de login, sem abrir arquivo de configuração.
+VoidBR Hyprland Tweaks - ajustes do VoidBR no Hyprland (janelas, barra em ilha,
+aparência, papel de parede, teclado/touchpad, áreas de trabalho, idioma e tela
+de login) sem abrir arquivo de configuração.
 
 Requer: PyGObject (GTK4) e o Hyprland (hyprctl). As abas "Idioma e região" e
 "Tela de login" vêm de /usr/lib/voidbr (voidbr-utils e voidbr-sddm-themes).
 
-O app só guarda a fonte dele mesmo em ~/.config/voidbr/hyprland-tweaks.json.
+O que o app altera (sempre no usuário atual):
+    ~/.config/hypr/voidbr-tweaks.lua      janelas, teclado, touchpad e cursor; o
+                                          hyprland.lua do VoidBR carrega no fim
+    ~/.config/hypr/hyprpaper.conf         papel de parede (pasta ou imagem)
+    ~/.config/waybar/config               posição, altura, margem, módulos e áreas
+    ~/.config/waybar/style.css            bloco "voidbr-hyprland-tweaks" (ilha)
+    ~/.config/xsettingsd/xsettingsd.conf  tema para apps X11
+    ~/.local/share/nwg-look/gsettings     tema que o nwg-look mostra
+    ~/.config/voidbr/hyprland-tweaks.json fonte do app
 """
 
+import copy
 import gettext
+import glob
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 
 import gi
 
@@ -77,14 +97,48 @@ gettext.bindtextdomain("voidbr-hyprland-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-hyprland-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.1"
+VERSAO = "2.0"
 APP_ID = "org.voidbr.HyprlandTweaks"
-MODULOS = "/usr/lib/voidbr"
+MODULOS_PY = "/usr/lib/voidbr"
 
 HOME = os.path.expanduser("~")
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config")
+DADOS = os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local", "share")
+SKEL = "/etc/skel/.config"
+SKEL_DADOS = "/etc/skel/.local/share"
+
+PASTA_HYPR = os.path.join(CONFIG, "hypr")
+ARQ_TWEAKS = os.path.join(PASTA_HYPR, "voidbr-tweaks.lua")
+MARCA = "-- voidbr-tweaks: "  # 1ª linha do arquivo: os valores em JSON, para reler
+HYPRPAPER = os.path.join(PASTA_HYPR, "hyprpaper.conf")
+WAYBAR_DIR = os.path.join(CONFIG, "waybar")
+WAYBAR_CSS = os.path.join(WAYBAR_DIR, "style.css")
+XSETTINGSD = os.path.join(CONFIG, "xsettingsd", "xsettingsd.conf")
+NWG_LOOK = os.path.join(DADOS, "nwg-look", "gsettings")
 PREFS_APP = os.path.join(CONFIG, "voidbr", "hyprland-tweaks.json")
+BACKUP_DIR = os.path.join(CONFIG, "voidbr", "hyprland-tweaks-backup")
 ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
+
+PAPEL_PASTAS = ["/usr/share/backgrounds/voidbr", os.path.join(DADOS, "backgrounds")]
+PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".jxl")
+PAPEL_TROCA = [("pasta", _("Trocar sozinho (imagens de uma pasta)")),
+               ("imagem", _("Uma imagem fixa"))]
+PAPEL_AJUSTES = [("cover", _("Preencher (corta as sobras)")), ("contain", _("Caber (sem cortar)")),
+                 ("fill", _("Esticar")), ("tile", _("Lado a lado"))]
+
+PASTAS_TEMAS = ["/usr/share/themes", os.path.join(HOME, ".themes"),
+                os.path.join(DADOS, "themes")]
+PASTAS_ICONES = ["/usr/share/icons", os.path.join(HOME, ".icons"),
+                 os.path.join(DADOS, "icons")]
+
+# padrão VoidBR (o mesmo do nwg-look/gsettings do skel)
+VOIDBR_APARENCIA = {
+    "gtk": "Tokyonight-Dark-Theme",
+    "icones": "Tokyonight-Dark-Icons",
+    "fonte_ui": "Sans",
+    "fonte_ui_tam": 10,
+    "escuro": True,
+}
 
 # cor da borda da janela em foco (Lua do Hyprland)
 CORES = [("voidbr", _("VoidBR (degradê ciano e verde)"),
@@ -99,6 +153,35 @@ CORES = [("voidbr", _("VoidBR (degradê ciano e verde)"),
 LAYOUTS = [("dwindle", _("Espiral (divide a tela ao meio)")),
            ("master", _("Mestre (uma principal e uma pilha)")),
            ("scrolling", _("Rolagem (colunas lado a lado)"))]
+
+ESTILOS = [("ilha", _("Ilha VoidBR (flutuante, cantos arredondados)")),
+           ("inteira", _("Inteira (de ponta a ponta, colada na borda)"))]
+POSICOES = [("top", _("Em cima")), ("bottom", _("Embaixo"))]
+
+# módulos da Waybar: (nome, seção padrão, título, dica)
+MODULOS = [
+    ("hyprland/window", "modules-center", _("Título da janela"), _("nome da janela em foco no meio "
+                                                                   "da barra")),
+    ("custom/menu", "modules-right", _("Botão de aplicativos"), None),
+    ("custom/help", "modules-right", _("Botão de atalhos"), _("lista dos atalhos (Super+F1)")),
+    ("pulseaudio", "modules-right", _("Volume e microfone"), None),
+    ("cpu", "modules-right", "CPU", None),
+    ("memory", "modules-right", _("Memória"), None),
+    ("battery", "modules-right", _("Bateria"), _("só aparece em notebook")),
+    ("clock", "modules-right", _("Relógio e calendário"), None),
+    ("network", "modules-right", _("Rede"), None),
+    ("tray", "modules-right", _("Bandeja"), _("rede, Bluetooth, pendrives e apps em segundo plano")),
+]
+# ordem de cada seção no padrão VoidBR (para devolver um módulo ao lugar certo)
+ORDEM = {
+    "modules-left": ["custom/about", "hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right": ["custom/menu", "custom/help", "custom/tweaks", "pulseaudio", "cpu", "memory",
+                      "battery", "clock", "network", "custom/power", "tray"],
+}
+
+CSS_INICIO = "/* voidbr-hyprland-tweaks: início (gerado pelo app; edite pelo VoidBR Hyprland Tweaks) */"
+CSS_FIM = "/* voidbr-hyprland-tweaks: fim */"
 
 CSS = """
 window { background-color: #1e1f29; }
@@ -131,14 +214,16 @@ notebook > header tab label { color: #a9b1d6; }
 notebook > header tab:checked label { color: #ffffff; }
 .conteudo button { background: #3b3d52; color: #f1f1f1; border: 1px solid #4b4e66; }
 .conteudo button label { color: #f1f1f1; }
+.conteudo entry { background: #1a1b26; color: #f1f1f1; }
 popover contents, popover arrow { background-color: #2a2b3a; }
 window.dialog button, window.messagedialog button { background: #3b3d52; border: 1px solid #4b4e66; }
 window.dialog button label, window.messagedialog button label { color: #f1f1f1; }
+window.dialog button:hover, window.messagedialog button:hover { background: #4b4e66; }
 """
 
 
 # ---------------------------------------------------------------------------
-#   preferências do próprio app
+#   preferências do próprio app e arquivos
 # ---------------------------------------------------------------------------
 
 def ler_prefs_app():
@@ -159,21 +244,59 @@ def gravar_prefs_app(**valores):
         f.write("\n")
 
 
+def ler_texto(caminho, padrao=""):
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return padrao
+
+
+def gravar_texto(caminho, texto):
+    """Grava num .tmp e renomeia: quem estiver lendo nunca vê o arquivo pela metade."""
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    tmp = caminho + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(texto)
+    os.replace(tmp, caminho)
+
+
+def garantir_do_skel(caminho, relativo, base=SKEL):
+    """Usuário sem o arquivo (skel não copiado): parte do padrão VoidBR."""
+    if not os.path.exists(caminho):
+        origem = os.path.join(base, relativo)
+        if os.path.exists(origem):
+            os.makedirs(os.path.dirname(caminho), exist_ok=True)
+            shutil.copy2(origem, caminho)
+
+
+def sim(v):
+    return str(v).strip().lower() in ("yes", "true", "on", "1", "enabled")
+
+
+def num(texto, padrao):
+    try:
+        return int(float(texto))
+    except (TypeError, ValueError):
+        return padrao
+
+
 # ---------------------------------------------------------------------------
 #   configuração do Hyprland: o app grava só ~/.config/hypr/voidbr-tweaks.lua,
 #   que o hyprland.lua do VoidBR carrega no fim (require); depois "hyprctl reload"
 # ---------------------------------------------------------------------------
 
-PASTA_HYPR = os.path.join(CONFIG, "hypr")
-ARQ_TWEAKS = os.path.join(PASTA_HYPR, "voidbr-tweaks.lua")
-MARCA = "-- voidbr-tweaks: "  # 1ª linha do arquivo: os valores em JSON, para reler
-
 # Padrão VoidBR: o que o hyprland.lua do skel já traz (sem o voidbr-tweaks.lua)
 PADRAO_VOIDBR = {"gaps_in": 5, "gaps_out": 20, "borda": 2, "cantos": 10,
                  "cor": "voidbr", "layout": "dwindle", "desfoque": True, "sombra": True,
-                 "animacoes": True, "rolagem_natural": False, "toque_clique": True}
+                 "animacoes": True, "opacidade_jan": 100, "foco_mouse": True,
+                 "numlock": False, "repeticao": 25, "atraso": 600,
+                 "rolagem_natural": False, "toque_clique": True, "digitando": True,
+                 "natural_mouse": False, "velocidade": 0.0,
+                 "cursor": "Adwaita", "cursor_tam": 24}
 # Padrão Hyprland: o de fábrica do Hyprland (src/config/values/ConfigValues.cpp)
 PADRAO_HYPRLAND = dict(PADRAO_VOIDBR, borda=1, cantos=0, cor="hyprland")
+HYPR_CHAVES = tuple(PADRAO_VOIDBR)
 
 
 def _ler_arquivo():
@@ -191,25 +314,23 @@ def _ler_arquivo():
     return {}
 
 
-def valores_atuais():
+def hypr_ler():
     return dict(PADRAO_VOIDBR, **{k: v for k, v in _ler_arquivo().items() if k in PADRAO_VOIDBR})
-
-
-def valores_voidbr():
-    return dict(PADRAO_VOIDBR)
-
-
-def valores_hyprland():
-    return dict(PADRAO_HYPRLAND)
 
 
 def _lua(v):
     lua_cor = {c: lua for c, _rotulo, lua in CORES}
     borda_lua = lua_cor.get(v["cor"], lua_cor["voidbr"])
     b = lambda x: "true" if x else "false"  # noqa: E731
+    dados = {k: v[k] for k in HYPR_CHAVES}
+    cursor = str(v["cursor"]).replace("\\", "").replace('"', "")
     return "\n".join([
-        MARCA + json.dumps(v, ensure_ascii=False),
-        _("-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app."),
+        MARCA + json.dumps(dados, ensure_ascii=False),
+        "-- Gerado pelo VoidBR Hyprland Tweaks. Não edite: use o app.",
+        f'hl.env("XCURSOR_THEME", "{cursor}")',
+        f'hl.env("XCURSOR_SIZE", "{int(v["cursor_tam"])}")',
+        f'hl.env("HYPRCURSOR_THEME", "{cursor}")',
+        f'hl.env("HYPRCURSOR_SIZE", "{int(v["cursor_tam"])}")',
         "hl.config({",
         "    general = {",
         f"        gaps_in = {int(v['gaps_in'])},",
@@ -220,14 +341,22 @@ def _lua(v):
         "    },",
         "    decoration = {",
         f"        rounding = {int(v['cantos'])},",
+        f"        inactive_opacity = {v['opacidade_jan'] / 100:.2f},",
         f"        blur = {{ enabled = {b(v['desfoque'])} }},",
         f"        shadow = {{ enabled = {b(v['sombra'])} }},",
         "    },",
         f"    animations = {{ enabled = {b(v['animacoes'])} }},",
         "    input = {",
+        f"        follow_mouse = {1 if v['foco_mouse'] else 0},",
+        f"        numlock_by_default = {b(v['numlock'])},",
+        f"        repeat_rate = {int(v['repeticao'])},",
+        f"        repeat_delay = {int(v['atraso'])},",
+        f"        sensitivity = {float(v['velocidade']):.1f},",
+        f"        natural_scroll = {b(v['natural_mouse'])},",
         "        touchpad = {",
         f"            natural_scroll = {b(v['rolagem_natural'])},",
         f"            tap_to_click = {b(v['toque_clique'])},",
+        f"            disable_while_typing = {b(v['digitando'])},",
         "        },",
         "    },",
         "})",
@@ -244,54 +373,601 @@ def _hyprctl(*args):
         return None
 
 
-def aplicar(v, antes):
-    """Grava só o que mudou. Devolve (feito, erros)."""
-    chaves = [k for k in PADRAO_VOIDBR if v.get(k) != antes.get(k)]
-    if not chaves:
-        return [], []
-    try:
-        anterior = None
-        if os.path.exists(ARQ_TWEAKS):
-            with open(ARQ_TWEAKS, encoding="utf-8") as f:
-                anterior = f.read()
-        if all(v.get(k) == PADRAO_VOIDBR[k] for k in PADRAO_VOIDBR):
-            if os.path.exists(ARQ_TWEAKS):  # Padrão VoidBR = só o hyprland.lua do skel
-                os.remove(ARQ_TWEAKS)
-        else:
-            os.makedirs(PASTA_HYPR, exist_ok=True)
-            with open(ARQ_TWEAKS + ".voidbr", "w", encoding="utf-8") as f:
-                f.write(_lua(v))
-            os.replace(ARQ_TWEAKS + ".voidbr", ARQ_TWEAKS)
-        if _hyprctl("reload") is not None:
-            erros = _hyprctl("configerrors") or ""
-            if "voidbr-tweaks" in erros:  # volta como estava: config com erro
-                if anterior is None:
-                    os.remove(ARQ_TWEAKS)
-                else:
-                    with open(ARQ_TWEAKS, "w", encoding="utf-8") as f:
-                        f.write(anterior)
-                _hyprctl("reload")
-                raise RuntimeError(erros)
-    except (OSError, RuntimeError) as e:
-        return [], [str(e)]
-    nomes = {"gaps_in": _("espaço entre janelas"), "gaps_out": _("espaço até a borda da tela"),
-             "borda": _("borda"), "cantos": _("cantos"), "cor": _("cor da borda"),
-             "layout": _("layout"), "desfoque": _("desfoque"), "sombra": _("sombra"),
-             "animacoes": _("animações"), "rolagem_natural": _("rolagem natural"),
-             "toque_clique": _("toque para clicar")}
-    return [nomes[k] for k in chaves], []
+def hypr_rodando():
+    return bool(os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")) and shutil.which("hyprctl")
 
+
+def hypr_gravar(v):
+    """Grava o voidbr-tweaks.lua (ou apaga, se tudo é o padrão VoidBR), recarrega e
+    desfaz se o Hyprland acusar erro no arquivo."""
+    anterior = ler_texto(ARQ_TWEAKS, None)
+    if all(v.get(k) == PADRAO_VOIDBR[k] for k in HYPR_CHAVES):
+        if os.path.exists(ARQ_TWEAKS):  # Padrão VoidBR = só o hyprland.lua do skel
+            os.remove(ARQ_TWEAKS)
+    else:
+        gravar_texto(ARQ_TWEAKS, _lua(v))
+    if _hyprctl("reload") is not None:
+        erros = _hyprctl("configerrors") or ""
+        if "voidbr-tweaks" in erros:  # volta como estava: config com erro
+            if anterior is None:
+                if os.path.exists(ARQ_TWEAKS):
+                    os.remove(ARQ_TWEAKS)
+            else:
+                gravar_texto(ARQ_TWEAKS, anterior)
+            _hyprctl("reload")
+            raise RuntimeError(_("O Hyprland recusou a configuração e nada foi mudado:\n") + erros)
+
+
+# ---------------------------------------------------------------------------
+#   papel de parede (hyprpaper)
+# ---------------------------------------------------------------------------
+
+def _bloco_wallpaper(texto):
+    """(início, fim) do primeiro bloco "wallpaper { … }" do hyprpaper.conf."""
+    m = re.search(r"^[ \t]*wallpaper[ \t]*\{[^}]*\}", texto, re.M)
+    return (m.start(), m.end()) if m else (None, None)
+
+
+def papel_ler(caminho=HYPRPAPER):
+    texto = ler_texto(caminho)
+    ini, fim = _bloco_wallpaper(texto)
+    bloco = texto[ini:fim] if ini is not None else ""
+    val = {}
+    for linha in bloco.splitlines():
+        m = re.match(r"^\s*(\w+)\s*=\s*(.*?)\s*$", linha)
+        if m:
+            val[m.group(1)] = m.group(2)
+    caminho_img = os.path.expanduser(val.get("path", "/usr/share/backgrounds/voidbr"))
+    pasta = os.path.isdir(caminho_img)
+    return {
+        "papel_troca": "pasta" if pasta else "imagem",
+        "papel_pasta": caminho_img if pasta else os.path.dirname(caminho_img),
+        "papel": "" if pasta else caminho_img,
+        "papel_tempo": max(10, min(3600, num(val.get("timeout"), 60))),
+        "papel_ajuste": val.get("fit_mode", "cover"),
+    }
+
+
+def papel_gravar(v):
+    garantir_do_skel(HYPRPAPER, "hypr/hyprpaper.conf")
+    texto = ler_texto(HYPRPAPER)
+    if v["papel_troca"] == "pasta":
+        linhas = [f"  path = {v['papel_pasta']}", f"  timeout = {int(v['papel_tempo'])}",
+                  "  order = random-shuffle"]
+    else:
+        linhas = [f"  path = {v['papel']}"]
+    bloco = "wallpaper {\n  monitor =\n" + "\n".join(linhas) + \
+            f"\n  fit_mode = {v['papel_ajuste']}\n}}"
+    ini, fim = _bloco_wallpaper(texto)
+    if ini is None:
+        texto = texto.rstrip("\n") + "\n" + bloco + "\n"
+    else:
+        texto = texto[:ini] + bloco + texto[fim:]
+    gravar_texto(HYPRPAPER, texto)
+
+
+def hyprpaper_reiniciar():
+    """Reinicia o hyprpaper (o mesmo do botão de trocar papel da barra): "hyprctl
+    hyprpaper wallpaper" no hyprpaper 0.8.4 deixa a tela vazia."""
+    if not hypr_rodando():
+        return
+    sinal("hyprpaper", signal.SIGTERM)
+    for _i in range(10):
+        if not rodando("hyprpaper"):
+            break
+        subprocess.run(["sleep", "0.2"])
+    if shutil.which("hyprpaper"):
+        em_segundo_plano(["hyprpaper"])
+
+
+def papeis():
+    lista, vistos = [], set()
+    for pasta in PAPEL_PASTAS:
+        for arq in sorted(glob.glob(os.path.join(pasta, "*")), key=str.lower):
+            if not arq.lower().endswith(PAPEL_EXT) or os.path.islink(arq):
+                continue
+            real = os.path.realpath(arq)
+            if real in vistos:
+                continue
+            vistos.add(real)
+            nome = os.path.splitext(os.path.basename(arq))[0].replace("_", " ").replace("-", " ")
+            lista.append((real, nome))
+    return lista
+
+
+def pastas_papel():
+    return [(p, p.replace(HOME, "~", 1)) for p in PAPEL_PASTAS if os.path.isdir(p)]
+
+
+# ---------------------------------------------------------------------------
+#   Waybar
+# ---------------------------------------------------------------------------
+
+def waybar_config(base=None):
+    base = base or WAYBAR_DIR
+    for nome in ("config", "config.jsonc"):
+        c = os.path.join(base, nome)
+        if os.path.exists(c):
+            return c
+    c = os.path.join(base, "config")
+    if base == WAYBAR_DIR:
+        garantir_do_skel(c, "waybar/config")
+    return c
+
+
+def sem_comentarios(texto):
+    """Tira // e /* */ do JSONC sem mexer no que está dentro de aspas."""
+    saida, i, n = [], 0, len(texto)
+    while i < n:
+        c = texto[i]
+        if c == '"':
+            j = i + 1
+            while j < n and texto[j] != '"':
+                j += 2 if texto[j] == "\\" else 1
+            saida.append(texto[i:j + 1])
+            i = j + 1
+        elif texto.startswith("//", i):
+            while i < n and texto[i] != "\n":
+                i += 1
+        elif texto.startswith("/*", i):
+            fim = texto.find("*/", i + 2)
+            i = n if fim < 0 else fim + 2
+        else:
+            saida.append(c)
+            i += 1
+    # vírgula sobrando antes de } ou ] (aceita pela Waybar, não pelo json)
+    return re.sub(r",(\s*[}\]])", r"\1", "".join(saida))
+
+
+def waybar_ler():
+    caminho = waybar_config()
+    try:
+        dados = json.loads(sem_comentarios(ler_texto(caminho, "{}")))
+    except ValueError:
+        dados = {}
+    if isinstance(dados, list):  # várias barras: o app ajusta a primeira
+        dados = dados[0] if dados else {}
+    return dados
+
+
+def _pular(texto, i):
+    """Índice depois de uma string, comentário ou caractere comum em i."""
+    if texto[i] == '"':
+        j = i + 1
+        while j < len(texto) and texto[j] != '"':
+            j += 2 if texto[j] == "\\" else 1
+        return j + 1
+    if texto.startswith("//", i):
+        fim = texto.find("\n", i)
+        return len(texto) if fim < 0 else fim
+    if texto.startswith("/*", i):
+        fim = texto.find("*/", i + 2)
+        return len(texto) if fim < 0 else fim + 2
+    return i + 1
+
+
+def _fim_valor(texto, i):
+    """Fim do valor JSON que começa em i (string, número, lista ou objeto)."""
+    if texto[i] == '"':
+        return _pular(texto, i)
+    if texto[i] in "[{":
+        nivel = 0
+        while i < len(texto):
+            c = texto[i]
+            if c in "[{":
+                nivel += 1
+            elif c in "]}":
+                nivel -= 1
+                if nivel == 0:
+                    return i + 1
+            i = _pular(texto, i)
+        return i
+    m = re.compile(r"[^,\s}\]/]+").match(texto, i)
+    return m.end() if m else i
+
+
+def _chaves_topo(texto):
+    """{chave: (início, fim) do valor} no primeiro objeto da config, e onde ele abre."""
+    achadas, nivel, abre, i = {}, 0, None, 0
+    alvo = None
+    while i < len(texto):
+        c = texto[i]
+        if c in "[{":
+            nivel += 1
+            if alvo is None and c == "{":
+                alvo, abre = nivel, i  # {…} solto ou o primeiro de [{…}, …]
+            i += 1
+        elif c in "]}":
+            if nivel == alvo:
+                break
+            nivel -= 1
+            i += 1
+        elif c == '"' and nivel == alvo:
+            fim = _pular(texto, i)
+            m = re.compile(r"\s*:\s*").match(texto, fim)
+            if m:
+                chave = json.loads(texto[i:fim])
+                ini = m.end()
+                achadas.setdefault(chave, (ini, _fim_valor(texto, ini)))
+                i = achadas[chave][1]
+            else:
+                i = fim
+        else:
+            i = _pular(texto, i)
+    return achadas, abre
+
+
+def _formatar(valor, antigo, recuo):
+    """Lista/objeto em várias linhas se já estava assim; o resto numa linha só."""
+    if isinstance(valor, (list, dict)) and valor and "\n" in antigo:
+        return json.dumps(valor, indent=2, ensure_ascii=False).replace("\n", "\n" + recuo)
+    return json.dumps(valor, ensure_ascii=False)
+
+
+def waybar_gravar(mudancas):
+    """Troca só os valores pedidos no texto do arquivo: comentários, ordem e o
+    resto da config do usuário ficam como estão."""
+    caminho = waybar_config()
+    texto = ler_texto(caminho, "{}\n")
+    for chave, valor in mudancas.items():
+        achadas, abre = _chaves_topo(texto)
+        if chave in achadas:
+            ini, fim = achadas[chave]
+            inicio_linha = texto.rfind("\n", 0, ini) + 1
+            recuo = re.match(r"\s*", texto[inicio_linha:]).group(0)
+            texto = texto[:ini] + _formatar(valor, texto[ini:fim], recuo) + texto[fim:]
+        elif abre is not None:  # chave nova: entra logo depois do "{", no recuo das outras
+            m = re.compile(r"[ \t]*\n([ \t]+)").match(texto, abre + 1)
+            recuo = m.group(1) if m else "  "
+            novo = f'\n{recuo}"{chave}": {json.dumps(valor, ensure_ascii=False)},'
+            texto = texto[:abre + 1] + novo + texto[abre + 1:]
+    gravar_texto(caminho, texto)
+
+
+def modulos_ativos(dados):
+    ativos = set()
+    for secao in ORDEM:
+        ativos.update(dados.get(secao, []))
+    return {m: (m in ativos) for m, *_r in MODULOS}
+
+
+def modulos_aplicar(dados, escolha):
+    for nome, secao, *_r in MODULOS:
+        ligado = escolha.get(nome)
+        presente = [s for s in ORDEM if nome in dados.get(s, [])]
+        if not ligado:
+            for s in presente:
+                dados[s] = [m for m in dados[s] if m != nome]
+        elif not presente:
+            lista = list(dados.get(secao, []))
+            ordem = ORDEM[secao]
+            # entra logo depois do último vizinho que vem antes dele no padrão VoidBR
+            pos = 0
+            for i, m in enumerate(lista):
+                if m in ordem and ordem.index(m) < ordem.index(nome):
+                    pos = i + 1
+            lista.insert(pos, nome)
+            dados[secao] = lista
+
+
+def waybar_ler_de(caminho):
+    try:
+        dados = json.loads(sem_comentarios(ler_texto(caminho, "{}")))
+    except ValueError:
+        dados = {}
+    if isinstance(dados, list):
+        dados = dados[0] if dados else {}
+    return dados
+
+
+def areas_waybar(wb):
+    """Quantidade de áreas fixas na barra (hyprland/workspaces)."""
+    ws = wb.get("hyprland/workspaces", {}) if isinstance(wb.get("hyprland/workspaces"), dict) else {}
+    fixas = ws.get("persistent-workspaces", {})
+    qtd = fixas.get("*", 5) if isinstance(fixas, dict) else 5
+    return max(1, min(10, num(qtd, 5)))
+
+
+def css_bloco(estilo, posicao, opacidade):
+    a = max(0.3, min(1.0, opacidade / 100))
+    fundo = f"linear-gradient(to top, rgba(0, 0, 0, {a:.2f}), rgba(47, 52, 63, {a:.2f}))"
+    if estilo == "ilha":
+        corpo = (f"window#waybar {{\n  background: {fundo};\n  border-radius: 20px;\n"
+                 f"  border: none;\n  border-bottom: 3px solid rgba(0, 0, 0, {a:.2f});\n}}\n")
+    else:
+        lado = "bottom" if posicao == "top" else "top"
+        corpo = (f"window#waybar {{\n  background: {fundo};\n  border-radius: 0;\n"
+                 f"  border: none;\n  border-{lado}: 1px solid #2a2e42;\n}}\n")
+    return (f"{CSS_INICIO}\n/* estilo: {estilo} | opacidade: {int(opacidade)} */\n"
+            f"{corpo}{CSS_FIM}\n")
+
+
+def css_ler():
+    garantir_do_skel(WAYBAR_CSS, "waybar/style.css")
+    texto = ler_texto(WAYBAR_CSS)
+    m = re.search(r"/\* estilo: (\w+) \| opacidade: (\d+) \*/", texto)
+    if m:
+        return m.group(1), int(m.group(2))
+    return "ilha", 100
+
+
+def css_gravar(estilo, posicao, opacidade):
+    texto = ler_texto(WAYBAR_CSS)
+    bloco = css_bloco(estilo, posicao, opacidade)
+    padrao = re.compile(re.escape(CSS_INICIO) + r".*?" + re.escape(CSS_FIM) + r"\n?", re.S)
+    if padrao.search(texto):
+        texto = padrao.sub(lambda _m: bloco, texto)
+    else:  # no fim do arquivo: vale por cima das regras de antes
+        texto = texto.rstrip("\n") + "\n\n" + bloco
+    gravar_texto(WAYBAR_CSS, texto)
+
+
+def margem(estilo, _posicao):
+    return 4 if estilo == "ilha" else 0
+
+
+def waybar_recarregar():
+    if rodando("waybar"):
+        sinal("waybar", signal.SIGUSR2)  # relê config e style.css
+    elif hypr_rodando() and shutil.which("waybar"):
+        em_segundo_plano(["waybar"])
+
+
+# ---------------------------------------------------------------------------
+#   gsettings, nwg-look, xsettingsd e listas de temas
+# ---------------------------------------------------------------------------
+
+def gs_ler(chave, padrao=None):
+    try:
+        r = subprocess.run(["gsettings", "get", "org.gnome.desktop.interface", chave],
+                           capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return padrao
+    v = r.stdout.strip()
+    if r.returncode != 0 or not v:
+        return padrao
+    if v.startswith("uint32 "):
+        v = v[7:]
+    return v.strip("'")
+
+
+def gs_gravar(chave, valor):
+    try:
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", chave, str(valor)],
+                       capture_output=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def _trocar_chaves(caminho, novos, separador):
+    """Troca "chave<sep>valor" nas linhas do arquivo; o que faltar vai no fim."""
+    saida, feitos = [], set()
+    for linha in ler_texto(caminho).splitlines():
+        s = linha.strip()
+        k = None
+        if s and not s.startswith("#"):
+            k = s.split("=", 1)[0].strip() if separador == "=" else s.split(None, 1)[0]
+        if k in novos:
+            saida.append(f"{k}{separador}{novos[k]}")
+            feitos.add(k)
+        else:
+            saida.append(linha)
+    saida += [f"{k}{separador}{val}" for k, val in novos.items() if k not in feitos]
+    gravar_texto(caminho, "\n".join(saida) + "\n")
+
+
+def xsettingsd_gravar(v):
+    garantir_do_skel(XSETTINGSD, "xsettingsd/xsettingsd.conf")
+    _trocar_chaves(XSETTINGSD, {
+        "Net/ThemeName": f'"{v["gtk"]}"',
+        "Net/IconThemeName": f'"{v["icones"]}"',
+        "Gtk/CursorThemeName": f'"{v["cursor"]}"',
+        "Gtk/CursorThemeSize": str(v["cursor_tam"]),
+        "Gtk/FontName": f'"{v["fonte_ui"]} {v["fonte_ui_tam"]}"',
+    }, " ")
+    sinal("xsettingsd", signal.SIGHUP)
+
+
+def nwg_look_gravar(v):
+    """O nwg-look mostra (e reaplica com nwg-look -a) o que está neste arquivo."""
+    garantir_do_skel(NWG_LOOK, "nwg-look/gsettings", SKEL_DADOS)
+    if not os.path.exists(NWG_LOOK):
+        return
+    _trocar_chaves(NWG_LOOK, {
+        "gtk-theme": v["gtk"], "icon-theme": v["icones"],
+        "font-name": f"{v['fonte_ui']} {v['fonte_ui_tam']}",
+        "cursor-theme": v["cursor"], "cursor-size": v["cursor_tam"],
+        "color-scheme": "prefer-dark" if v["escuro"] else "default",
+    }, "=")
+
+
+def _pastas(raizes, exige):
+    nomes = set()
+    for raiz in raizes:
+        for d in glob.glob(os.path.join(raiz, "*")):
+            if any(os.path.exists(os.path.join(d, e)) for e in exige):
+                nomes.add(os.path.basename(d))
+    return [(n, n) for n in sorted(nomes, key=str.lower)]
+
+
+def temas_gtk():
+    return _pastas(PASTAS_TEMAS, ("gtk-3.0", "gtk-4.0"))
+
+
+def temas_cursor():
+    return _pastas(PASTAS_ICONES, ("cursors",))
+
+
+def temas_icones():
+    nomes = set()
+    for raiz in PASTAS_ICONES:
+        for idx in glob.glob(os.path.join(raiz, "*", "index.theme")):
+            if "Directories=" in ler_texto(idx):  # tema só de cursor não tem
+                nomes.add(os.path.basename(os.path.dirname(idx)))
+    return [(n, n) for n in sorted(nomes, key=str.lower)]
+
+
+# ---------------------------------------------------------------------------
+#   processos da sessão
+# ---------------------------------------------------------------------------
+
+def rodando(nome):
+    return subprocess.run(["pgrep", "-u", str(os.getuid()), "-x", nome],
+                          capture_output=True).returncode == 0
+
+
+def sinal(nome, sig):
+    subprocess.run(["pkill", f"-{int(sig)}", "-u", str(os.getuid()), "-x", nome],
+                   capture_output=True)
+
+
+def em_segundo_plano(cmd):
+    """Sobe um programa que continua depois que o app fecha."""
+    subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+# ---------------------------------------------------------------------------
+#   valores atuais, padrões e aplicação
+# ---------------------------------------------------------------------------
+
+def _barra_de(wb, estilo, opacidade):
+    return {"estilo": estilo if estilo in dict(ESTILOS) else "ilha",
+            "posicao": wb.get("position", "top") if wb.get("position") in dict(POSICOES) else "top",
+            "altura": int(wb.get("height", 30) or 30),
+            "opacidade": opacidade,
+            "modulos": modulos_ativos(wb),
+            "areas_num": areas_waybar(wb)}
+
+
+def valores_atuais():
+    v = hypr_ler()
+    wb = waybar_ler()
+    estilo, opacidade = css_ler()
+    v.update(_barra_de(wb, estilo, opacidade))
+    fonte_ui = gs_ler("font-name", "Sans 10") or "Sans 10"
+    mf = re.match(r"^(.*?)\s+(\d+(?:\.\d+)?)$", fonte_ui)
+    v.update({
+        "gtk": gs_ler("gtk-theme", VOIDBR_APARENCIA["gtk"]),
+        "icones": gs_ler("icon-theme", VOIDBR_APARENCIA["icones"]),
+        "fonte_ui": mf.group(1) if mf else fonte_ui,
+        "fonte_ui_tam": int(float(mf.group(2))) if mf else 10,
+        "escuro": gs_ler("color-scheme", "prefer-dark") == "prefer-dark",
+    })
+    v.update(papel_ler())
+    return v
+
+
+def valores_voidbr():
+    """Tudo como no /etc/skel do VoidBR."""
+    v = dict(PADRAO_VOIDBR)
+    v.update(_barra_de(waybar_ler_de(waybar_config(os.path.join(SKEL, "waybar"))), "ilha", 100))
+    v.update(VOIDBR_APARENCIA)
+    v.update(papel_ler(os.path.join(SKEL, "hypr", "hyprpaper.conf")))
+    return v
+
+
+def valores_hyprland(atual):
+    """O de fábrica do Hyprland nas opções dele; barra, tema e papel de parede (que o
+    Hyprland não tem) ficam como estão."""
+    v = dict(atual)
+    v.update(PADRAO_HYPRLAND)
+    v["cursor"], v["cursor_tam"] = atual["cursor"], atual["cursor_tam"]
+    return v
+
+
+GRUPOS = {
+    "janelas": ("gaps_in", "gaps_out", "borda", "cantos", "cor", "layout", "desfoque", "sombra",
+                "animacoes", "opacidade_jan", "foco_mouse"),
+    "barra": ("estilo", "posicao", "altura", "opacidade", "modulos"),
+    "aparencia": ("gtk", "icones", "cursor", "cursor_tam", "fonte_ui", "fonte_ui_tam", "escuro"),
+    "papel": ("papel_troca", "papel_pasta", "papel", "papel_tempo", "papel_ajuste"),
+    "teclado": ("numlock", "repeticao", "atraso"),
+    "touchpad": ("rolagem_natural", "toque_clique", "digitando", "natural_mouse", "velocidade"),
+    "areas": ("areas_num",),
+}
+NOMES_GRUPOS = {"janelas": _("janelas"), "barra": _("barra"), "aparencia": _("aparência"),
+                "papel": _("papel de parede"), "teclado": _("teclado"), "touchpad": _("touchpad"),
+                "areas": _("áreas de trabalho")}
+
+
+def aplicar(v, antes, progresso=lambda _t: None):
+    mudou = [g for g, chaves in GRUPOS.items() if any(v[k] != antes.get(k) for k in chaves)]
+    if not mudou:
+        return []
+    hypr_muda = any(v[k] != antes.get(k) for k in HYPR_CHAVES)
+
+    if hypr_muda:
+        progresso(_("Gravando e recarregando o Hyprland…"))
+        hypr_gravar(v)
+        if v["cursor"] != antes.get("cursor") or v["cursor_tam"] != antes.get("cursor_tam"):
+            _hyprctl("setcursor", v["cursor"], str(v["cursor_tam"]))
+
+    if "aparencia" in mudou:
+        progresso(_("Aparência…"))
+        gs_gravar("gtk-theme", v["gtk"])
+        gs_gravar("icon-theme", v["icones"])
+        gs_gravar("cursor-theme", v["cursor"])
+        gs_gravar("cursor-size", v["cursor_tam"])
+        gs_gravar("font-name", f"{v['fonte_ui']} {v['fonte_ui_tam']}")
+        gs_gravar("color-scheme", "prefer-dark" if v["escuro"] else "default")
+        xsettingsd_gravar(v)
+        nwg_look_gravar(v)
+
+    if {"barra", "areas"} & set(mudou):
+        progresso(_("Barra…"))
+        wb = waybar_ler()
+        mudancas = {}
+        if "barra" in mudou:
+            modulos_aplicar(wb, v["modulos"])
+            mudancas = {"position": v["posicao"], "height": v["altura"],
+                        "margin": margem(v["estilo"], v["posicao"])}
+            mudancas.update({s: wb.get(s, []) for s in ORDEM})
+            css_gravar(v["estilo"], v["posicao"], v["opacidade"])
+        if "areas" in mudou:
+            ws = wb.get("hyprland/workspaces")
+            ws = dict(ws) if isinstance(ws, dict) else {}
+            ws["persistent-workspaces"] = {"*": v["areas_num"]}
+            mudancas["hyprland/workspaces"] = ws
+        waybar_gravar(mudancas)
+        waybar_recarregar()
+
+    if "papel" in mudou:
+        progresso(_("Papel de parede…"))
+        papel_gravar(v)
+        hyprpaper_reiniciar()
+
+    return [NOMES_GRUPOS[g] for g in mudou]
+
+
+# ---------------------------------------------------------------------------
+#   interface
+# ---------------------------------------------------------------------------
 
 def _escolha(dd, opcoes, valor):
     for i, (v, _r) in enumerate(opcoes):
         if v == valor:
             dd.set_selected(i)
             return
+    if valor not in (None, ""):
+        # valor que não está na lista (ex.: tema removido): mostra mesmo assim
+        rotulo = _("%s (atual)") % os.path.basename(str(valor))
+        opcoes.append((valor, rotulo))
+        dd.get_model().append(rotulo)
+        dd.set_selected(len(opcoes) - 1)
 
 
-# ---------------------------------------------------------------------------
-#   janela
-# ---------------------------------------------------------------------------
+def familias_fonte(widget):
+    try:
+        nomes = sorted({f.get_name() for f in widget.get_pango_context().list_families()},
+                       key=str.lower)
+    except Exception:  # noqa: BLE001 - sem Pango: só as fontes do VoidBR
+        nomes = []
+    for n in ("Noto Sans", "Sans", "monospace", "DejaVu Sans", "Cantarell"):
+        if n not in nomes:
+            nomes.append(n)
+    return [(n, n) for n in nomes]
+
 
 class JanelaTweaks(Gtk.ApplicationWindow):
     def __init__(self, app, aba_inicial=None):
@@ -327,11 +1003,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         cab.pack_start(fonte)
 
         menu = Gio.Menu()
+        menu.append(_("📝 Editar o config do Hyprland"), "win.editar")
         menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
         bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
         bmenu.set_menu_model(menu)
         cab.pack_end(bmenu)
         for nome, cb in (("sobre", self.ao_clicar_sobre),
+                         ("editar", lambda *_a: self.editar(os.path.join(PASTA_HYPR,
+                                                                         "hyprland.lua"))),
                          ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
                          ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
                          ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
@@ -353,21 +1032,27 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🛠️ VoidBR Hyprland Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Aparência, touchpad, idioma e tela de login"), xalign=0)
+        sub = Gtk.Label(label=_("Janelas, barra em ilha, aparência, papel de parede, teclado, "
+                                "áreas de trabalho, idioma e tela de login"), xalign=0, wrap=True)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
-        self.abas = Gtk.Notebook()
+        self.abas = Gtk.Notebook(scrollable=True)
         self.abas.set_vexpand(True)
-        self.abas.set_scrollable(True)
         self.indice_aba = {}
-        for chave, rotulo, fabrica in (("aparencia", _("🎨 Aparência"), self._aba_aparencia),
-                                       ("touchpad", _("⌨️ Touchpad"), self._aba_touchpad)):
+        for chave, rotulo, fabrica in (("janelas", _("🪟 Janelas"), self._aba_janelas),
+                                       ("barra", _("🧱 Barra"), self._aba_barra),
+                                       ("aparencia", _("🎨 Aparência"), self._aba_aparencia),
+                                       ("papel", _("🖼️ Papel de parede"), self._aba_papel),
+                                       ("teclado", _("⌨️ Teclado e touchpad"), self._aba_teclado),
+                                       ("areas", _("🗂️ Áreas de trabalho"), self._aba_areas)):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
+        # nomes antigos das abas (--aba aparencia|touchpad continuam funcionando)
+        self.indice_aba["touchpad"] = self.indice_aba["teclado"]
 
-        sys.path.insert(0, MODULOS)
+        sys.path.insert(0, MODULOS_PY)
         # modo de configuração (VoidBR / Padrão / Usuário) e perfis: vêm do voidbr-utils
         try:
             import voidbr_modo_ui
@@ -376,8 +1061,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             self.modo_ui = None  # voidbr-utils antigo: o app segue sem o modo
         self.modo_pendente = None
         # aba "Idioma e região": vem do voidbr-utils; cada parte tem o próprio botão
+        self.regiao = None
         try:
             import voidbr_regiao_aba
+            self.regiao = voidbr_regiao_aba
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
             self.indice_aba["regiao"] = self.abas.append_page(
@@ -412,10 +1099,16 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         caixa.append(st)
 
         linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
-        b_hyprland = Gtk.Button(label=_("🔵 Padrão Hyprland"))
+        b_hyprland = Gtk.Button(label=_("🔵 Padrão Hyprland"),
+                                tooltip_text=_("Carrega os valores de fábrica do Hyprland (janelas, "
+                                               "teclado e touchpad). Barra, tema e papel de parede "
+                                               "ficam como estão. Depois clique em ✅ Aplicar."))
         b_hyprland.add_css_class("botao-azul")
         b_hyprland.connect("clicked", self.ao_clicar_hyprland)
-        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"))
+        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"),
+                              tooltip_text=_("Carrega o visual VoidBR completo: janelas, barra em "
+                                             "ilha, tema e papel de parede. Depois clique em "
+                                             "✅ Aplicar."))
         b_voidbr.add_css_class("botao-laranja")
         b_voidbr.connect("clicked", self.ao_clicar_voidbr)
         self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
@@ -425,13 +1118,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             linha.append(self.modo_ui.criar_botao_usuario(self, "Hyprland", self.ao_mudar_modo))
             if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
                 linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
+        self.b_padroes = (b_hyprland, b_voidbr)
         for b in (b_hyprland, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
         # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
         try:
-            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
-        except (NameError, AttributeError):
+            self.regiao.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+        except AttributeError:
             pass  # sem a aba, ou voidbr-utils antigo
 
         self.recarregar()
@@ -474,25 +1168,42 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self._avanca(g, dica)
         return sw
 
-    def _lista(self, g, texto, opcoes, dica=None):
+    def _lista(self, g, texto, opcoes, dica=None, busca=False):
         self._rotulo(g, texto, dica)
         dd = Gtk.DropDown.new_from_strings([r for _v, r in opcoes])
-        dd._opcoes = list(opcoes)
+        dd._opcoes = opcoes
+        if busca:
+            dd.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
+            dd.set_enable_search(True)
         g.attach(dd, 1, g._linha, 2, 1)
         self._avanca(g, dica)
         return dd
 
-    def _escala(self, g, texto, minimo, maximo, sufixo="", dica=None):
+    def _texto(self, g, texto, dica=None, exemplo=""):
         self._rotulo(g, texto, dica)
-        esc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimo, maximo, 1)
+        e = Gtk.Entry(placeholder_text=exemplo, width_chars=18)
+        g.attach(e, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return e
+
+    def _escala(self, g, texto, minimo, maximo, passo=1, sufixo="", dica=None, casas=0):
+        self._rotulo(g, texto, dica)
+        esc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimo, maximo, passo)
         esc.set_size_request(220, -1)
         esc.set_draw_value(False)
-        val = Gtk.Label(xalign=1, width_chars=6)
-        esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        val = Gtk.Label(xalign=1, width_chars=7)
+        esc.connect("value-changed",
+                    lambda e: val.set_text(f"{e.get_value():.{casas}f}{sufixo}"))
         g.attach(esc, 1, g._linha, 1, 1)
         g.attach(val, 2, g._linha, 1, 1)
         self._avanca(g, dica)
         return esc
+
+    def _aviso(self, g, texto):
+        a = Gtk.Label(label=texto, xalign=0, wrap=True)
+        a.add_css_class("aviso")
+        g.attach(a, 0, g._linha, 3, 1)
+        g._linha += 1
 
     @staticmethod
     def _valor_dd(dd):
@@ -501,35 +1212,125 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     # ----- abas -----
 
-    def _aba_aparencia(self):
+    def _aba_janelas(self):
         g = self._grade(_("Janelas"))
         self.w_layout = self._lista(g, _("Layout"), LAYOUTS,
                                     _("como as janelas novas dividem a área de trabalho"))
-        self.w_gaps_in = self._escala(g, _("Espaço entre janelas"), 0, 30, " px")
-        self.w_gaps_out = self._escala(g, _("Espaço até a borda da tela"), 0, 40, " px")
+        self.w_gaps_in = self._escala(g, _("Espaço entre janelas"), 0, 30, 1, " px")
+        self.w_gaps_out = self._escala(g, _("Espaço até a borda da tela"), 0, 40, 1, " px")
+        self.w_foco = self._chave(g, _("Foco segue o mouse"),
+                                  _("A janela sob o mouse recebe o teclado, sem precisar clicar."))
         self._secao(g, _("Moldura"))
-        self.w_borda = self._escala(g, _("Borda"), 0, 10, " px")
-        self.w_cantos = self._escala(g, _("Cantos arredondados"), 0, 20, " px")
-        self.w_cor = self._lista(g, _("Cor da borda"), [(c, rot) for c, rot, _lua in CORES],
-                                 _("a borda da janela em foco"))
+        self.w_borda = self._escala(g, _("Borda"), 0, 10, 1, " px")
+        self.w_cantos = self._escala(g, _("Cantos arredondados"), 0, 20, 1, " px")
+        self.op_cor = [(c, rot) for c, rot, _lua in CORES]
+        self.w_cor = self._lista(g, _("Cor da borda"), self.op_cor, _("a borda da janela em foco"))
         self._secao(g, _("Efeitos"))
+        self.w_opacidade_jan = self._escala(g, _("Opacidade das janelas sem foco"), 50, 100, 1, "%",
+                                            _("Com 100%, todas ficam sólidas."))
         self.w_desfoque = self._chave(g, _("Desfoque"),
                                       _("atrás de janelas transparentes, da barra e dos menus"))
         self.w_sombra = self._chave(g, _("Sombra nas janelas"))
         self.w_animacoes = self._chave(g, _("Animações"))
         return g
 
-    def _aba_touchpad(self):
-        g = self._grade(_("Touchpad"))
-        self.w_rolagem = self._chave(g, _("Rolagem natural"),
-                                     _("o conteúdo acompanha o dedo, como no celular"))
+    def _aba_barra(self):
+        g = self._grade(_("Estilo"))
+        self.w_estilo = self._lista(g, _("Estilo da barra"), ESTILOS,
+                                    _("Ilha VoidBR: flutua afastada da borda, com cantos "
+                                      "arredondados."))
+        self.w_opacidade = self._escala(g, _("Opacidade do fundo"), 30, 100, 1, "%",
+                                        _("100% é o fundo sólido; menos deixa o papel de parede "
+                                          "aparecer."))
+        self._secao(g, _("Posição e tamanho"))
+        self.w_posicao = self._lista(g, _("Posição na tela"), POSICOES)
+        self.w_altura = self._escala(g, _("Altura"), 24, 56, 1, " px")
+        self._secao(g, _("Módulos"))
+        self.w_mod = {}
+        for nome, _secao, titulo, dica in MODULOS:
+            self.w_mod[nome] = self._chave(g, titulo, dica)
+        self._aviso(g, _("O botão VoidBR, as áreas de trabalho, o botão deste app e o de energia "
+                         "ficam sempre na barra."))
+        return g
+
+    def _aba_aparencia(self):
+        g = self._grade(_("Tema dos aplicativos"))
+        self.op_gtk = temas_gtk()
+        self.w_gtk = self._lista(g, _("Tema GTK"), self.op_gtk,
+                                 _("Visual dos apps GTK (Thunar, Firefox, este app…). Vale também "
+                                   "para os apps X11 pelo xsettingsd e aparece no nwg-look."))
+        self.w_escuro = self._chave(g, _("Preferir modo escuro"),
+                                    _("Apps que seguem o sistema (Firefox…) abrem no escuro."))
+        self.op_icones = temas_icones()
+        self.w_icones = self._lista(g, _("Ícones"), self.op_icones)
+        self._secao(g, _("Cursor"))
+        self.op_cursor = temas_cursor()
+        self.w_cursor = self._lista(g, _("Tema do cursor"), self.op_cursor)
+        self.w_cursor_tam = self._escala(g, _("Tamanho do cursor"), 16, 64, 8, " px",
+                                         _("Nos apps já abertos o cursor muda no próximo login."))
+        self._secao(g, _("Fonte da interface"))
+        self.op_fonte_ui = familias_fonte(g)
+        self.w_fonte_ui = self._lista(g, _("Fonte"), self.op_fonte_ui, busca=True)
+        self.w_fonte_ui_tam = self._escala(g, _("Tamanho"), 8, 16, 1, " pt")
+        return g
+
+    def _aba_papel(self):
+        g = self._grade(_("Papel de parede"))
+        self.w_papel_troca = self._lista(g, _("Como mostrar"), PAPEL_TROCA)
+        self.w_papel_troca.connect("notify::selected", lambda *_a: self._papel_sensivel())
+        self.op_pasta = pastas_papel()
+        self.w_papel_pasta = self._lista(g, _("Pasta das imagens"), self.op_pasta,
+                                         _("Uma imagem da pasta, sorteada, troca sozinha de tempos "
+                                           "em tempos."))
+        self.w_papel_tempo = self._escala(g, _("Trocar a cada"), 10, 600, 10, " s")
+        self.op_papel = papeis()
+        self.w_papel = self._lista(g, _("Imagem"), self.op_papel,
+                                   _("Imagens do voidbr-wallpapers e de ~/.local/share/backgrounds."),
+                                   busca=True)
+        self.b_outra = Gtk.Button(label=_("📂 Escolher outra imagem…"), halign=Gtk.Align.START)
+        self.b_outra.connect("clicked", self.ao_escolher_imagem)
+        g.attach(self.b_outra, 0, g._linha, 3, 1)
+        g._linha += 1
+        self.w_papel_ajuste = self._lista(g, _("Ajuste na tela"), PAPEL_AJUSTES,
+                                          _("Como a imagem ocupa a tela quando o tamanho não bate."))
+        self._aviso(g, _("Vale para todas as áreas de trabalho e todos os monitores."))
+        return g
+
+    def _papel_sensivel(self):
+        pasta = self._valor_dd(self.w_papel_troca) == "pasta"
+        for w in (self.w_papel_pasta, self.w_papel_tempo):
+            w.set_sensitive(pasta)
+        for w in (self.w_papel, self.b_outra):
+            w.set_sensitive(not pasta)
+
+    def _aba_teclado(self):
+        g = self._grade(_("Teclado"))
+        self._aviso(g, _("ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela "
+                         "de login: troque na aba 🌐 Idioma e região."))
+        self.w_numlock = self._chave(g, _("Num Lock ligado ao entrar"), _("Vale no próximo login."))
+        self.w_repeticao = self._escala(g, _("Velocidade de repetição"), 10, 60, 1, "/s",
+                                        _("Quantas vezes por segundo a tecla segurada se repete."))
+        self.w_atraso = self._escala(g, _("Espera antes de repetir"), 150, 1000, 50, " ms")
+        self._secao(g, _("Touchpad"))
         self.w_toque = self._chave(g, _("Toque para clicar"),
                                    _("um toque leve no touchpad vale como clique"))
-        aviso = Gtk.Label(label=_("O teclado vem do sistema: troque na aba 🌐 Idioma e região."),
-                          xalign=0, wrap=True)
-        aviso.add_css_class("dica")
-        g.attach(aviso, 0, g._linha, 3, 1)
-        g._linha += 1
+        self.w_rolagem = self._chave(g, _("Rolagem natural"),
+                                     _("O conteúdo acompanha os dedos, como no celular."))
+        self.w_digitando = self._chave(g, _("Desligar enquanto digita"),
+                                       _("Evita clique sem querer com a palma da mão."))
+        self._secao(g, _("Mouse e touchpad"))
+        self.w_natural_mouse = self._chave(g, _("Rolagem natural no mouse"))
+        self.w_velocidade = self._escala(g, _("Velocidade do ponteiro"), -1.0, 1.0, 0.1, "",
+                                         _("0 é o padrão."), casas=1)
+        return g
+
+    def _aba_areas(self):
+        g = self._grade(_("Áreas de trabalho"))
+        self.w_areas_num = self._escala(g, _("Sempre na barra"), 1, 10, 1, "",
+                                        _("Quantas áreas aparecem fixas na barra, mesmo vazias. "
+                                          "As outras surgem quando forem usadas."))
+        self._aviso(g, _("Super+1…0 vai para a área; Super+Shift+1…0 leva a janela junto. "
+                         "Super+rolagem do mouse passa de uma para outra."))
         return g
 
     # ----- valores na tela -----
@@ -538,28 +1339,88 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         _escolha(self.w_layout, LAYOUTS, v["layout"])
         self.w_gaps_in.set_value(v["gaps_in"])
         self.w_gaps_out.set_value(v["gaps_out"])
+        self.w_foco.set_active(v["foco_mouse"])
         self.w_borda.set_value(v["borda"])
         self.w_cantos.set_value(v["cantos"])
-        _escolha(self.w_cor, self.w_cor._opcoes, v["cor"])
+        _escolha(self.w_cor, self.op_cor, v["cor"])
+        self.w_opacidade_jan.set_value(v["opacidade_jan"])
         self.w_desfoque.set_active(v["desfoque"])
         self.w_sombra.set_active(v["sombra"])
         self.w_animacoes.set_active(v["animacoes"])
-        self.w_rolagem.set_active(v["rolagem_natural"])
+
+        _escolha(self.w_estilo, ESTILOS, v["estilo"])
+        self.w_opacidade.set_value(v["opacidade"])
+        _escolha(self.w_posicao, POSICOES, v["posicao"])
+        self.w_altura.set_value(v["altura"])
+        for m, sw in self.w_mod.items():
+            sw.set_active(v["modulos"].get(m, False))
+
+        _escolha(self.w_gtk, self.op_gtk, v["gtk"])
+        self.w_escuro.set_active(v["escuro"])
+        _escolha(self.w_icones, self.op_icones, v["icones"])
+        _escolha(self.w_cursor, self.op_cursor, v["cursor"])
+        self.w_cursor_tam.set_value(v["cursor_tam"])
+        _escolha(self.w_fonte_ui, self.op_fonte_ui, v["fonte_ui"])
+        self.w_fonte_ui_tam.set_value(v["fonte_ui_tam"])
+
+        _escolha(self.w_papel_troca, PAPEL_TROCA, v["papel_troca"])
+        _escolha(self.w_papel_pasta, self.op_pasta, v["papel_pasta"])
+        self.w_papel_tempo.set_value(v["papel_tempo"])
+        _escolha(self.w_papel, self.op_papel, v["papel"])
+        _escolha(self.w_papel_ajuste, PAPEL_AJUSTES, v["papel_ajuste"])
+        self._papel_sensivel()
+
+        self.w_numlock.set_active(v["numlock"])
+        self.w_repeticao.set_value(v["repeticao"])
+        self.w_atraso.set_value(v["atraso"])
         self.w_toque.set_active(v["toque_clique"])
+        self.w_rolagem.set_active(v["rolagem_natural"])
+        self.w_digitando.set_active(v["digitando"])
+        self.w_natural_mouse.set_active(v["natural_mouse"])
+        self.w_velocidade.set_value(v["velocidade"])
+
+        self.w_areas_num.set_value(v["areas_num"])
 
     def coletar(self):
+        a = self.antes
         return {
             "layout": self._valor_dd(self.w_layout),
             "gaps_in": int(self.w_gaps_in.get_value()),
             "gaps_out": int(self.w_gaps_out.get_value()),
+            "foco_mouse": self.w_foco.get_active(),
             "borda": int(self.w_borda.get_value()),
             "cantos": int(self.w_cantos.get_value()),
             "cor": self._valor_dd(self.w_cor),
+            "opacidade_jan": int(self.w_opacidade_jan.get_value()),
             "desfoque": self.w_desfoque.get_active(),
             "sombra": self.w_sombra.get_active(),
             "animacoes": self.w_animacoes.get_active(),
-            "rolagem_natural": self.w_rolagem.get_active(),
+            "estilo": self._valor_dd(self.w_estilo),
+            "opacidade": int(self.w_opacidade.get_value()),
+            "posicao": self._valor_dd(self.w_posicao),
+            "altura": int(self.w_altura.get_value()),
+            "modulos": {m: sw.get_active() for m, sw in self.w_mod.items()},
+            "gtk": self._valor_dd(self.w_gtk) or a["gtk"],
+            "escuro": self.w_escuro.get_active(),
+            "icones": self._valor_dd(self.w_icones) or a["icones"],
+            "cursor": self._valor_dd(self.w_cursor) or a["cursor"],
+            "cursor_tam": int(self.w_cursor_tam.get_value()),
+            "fonte_ui": self._valor_dd(self.w_fonte_ui) or a["fonte_ui"],
+            "fonte_ui_tam": int(self.w_fonte_ui_tam.get_value()),
+            "papel_troca": self._valor_dd(self.w_papel_troca),
+            "papel_pasta": self._valor_dd(self.w_papel_pasta) or a["papel_pasta"],
+            "papel_tempo": int(self.w_papel_tempo.get_value()),
+            "papel": self._valor_dd(self.w_papel) or a["papel"],
+            "papel_ajuste": self._valor_dd(self.w_papel_ajuste),
+            "numlock": self.w_numlock.get_active(),
+            "repeticao": int(self.w_repeticao.get_value()),
+            "atraso": int(self.w_atraso.get_value()),
             "toque_clique": self.w_toque.get_active(),
+            "rolagem_natural": self.w_rolagem.get_active(),
+            "digitando": self.w_digitando.get_active(),
+            "natural_mouse": self.w_natural_mouse.get_active(),
+            "velocidade": round(self.w_velocidade.get_value(), 1),
+            "areas_num": int(self.w_areas_num.get_value()),
         }
 
     def recarregar(self):
@@ -578,6 +1439,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         if self.modo_ui:
             texto = "%s\n%s" % (texto, self.modo_ui.texto_status("Hyprland"))
         self.label_status.set_text(texto)
+        return False
 
     # ----- botões -----
 
@@ -587,9 +1449,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
 
     def ao_clicar_hyprland(self, *_args):
-        self.mostrar(valores_hyprland())
+        self.mostrar(valores_hyprland(self.coletar()))
         self.modo_pendente = "padrao"
         self.status(_("🔵 Valores padrão do Hyprland carregados. Clique em ✅ Aplicar."))
+
+    def _botoes(self, ligados):
+        for b in (self.b_aplicar, *self.b_padroes):
+            b.set_sensitive(ligados)
 
     def ao_clicar_aplicar(self, *_args):
         # botão de padrão: marca o modo ANTES de gravar (ao sair do modo Usuário,
@@ -605,15 +1471,57 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         if pendente is not None and pendente():
             self.aba_login.aplicar()
         v = self.coletar()
-        feito, erros = aplicar(v, self.antes)
-        self.antes = v
-        if erros:
-            self.status("⚠️ " + "; ".join(erros) +
-                        ((_(" — o resto foi aplicado: %s.") % ", ".join(feito)) if feito else ""))
-        elif feito:
+        self._botoes(False)
+
+        def tarefa():
+            try:
+                feito = aplicar(v, self.antes, lambda t: GLib.idle_add(self.status, t))
+                GLib.idle_add(self._fim, feito, v, None)
+            except Exception as erro:  # noqa: BLE001 - mostra qualquer falha ao usuário
+                GLib.idle_add(self._fim, [], v, str(erro))
+        threading.Thread(target=tarefa, daemon=True).start()
+
+    def _fim(self, feito, v, erro):
+        self._botoes(True)
+        if erro:
+            self.status(f"⚠️ {erro}")
+        elif not feito:
+            if not getattr(self.aba_login, "ocupado", False):
+                self.status(_("ℹ️ Nada mudou."))
+        else:
+            self.antes = copy.deepcopy(v)
             self.status(_("✅ Aplicado: %s.") % ", ".join(feito))
-        elif not getattr(self.aba_login, "ocupado", False):
-            self.status(_("ℹ️ Nada mudou."))
+        return False
+
+    def ao_escolher_imagem(self, *_args):
+        dlg = Gtk.FileDialog(title=_("Imagem do papel de parede"), modal=True)
+        filtro = Gtk.FileFilter()
+        filtro.set_name(_("Imagens"))
+        for ext in PAPEL_EXT:
+            filtro.add_pattern("*" + ext)
+            filtro.add_pattern("*" + ext.upper())
+        filtros = Gio.ListStore.new(Gtk.FileFilter)
+        filtros.append(filtro)
+        dlg.set_filters(filtros)
+        pasta = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES) or PAPEL_PASTAS[0]
+        if os.path.isdir(pasta):
+            dlg.set_initial_folder(Gio.File.new_for_path(pasta))
+
+        def fim(d, res):
+            try:
+                arq = d.open_finish(res)
+            except GLib.Error:
+                return
+            caminho = arq.get_path()
+            if caminho:
+                _escolha(self.w_papel, self.op_papel, os.path.realpath(caminho))
+        dlg.open(self, None, fim)
+
+    def editar(self, arquivo):
+        try:
+            em_segundo_plano(["xdg-open", arquivo])
+        except OSError:
+            self.status(f"ℹ️ {arquivo}")
 
     # ----- fonte do app -----
 
@@ -649,8 +1557,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR Hyprland Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments(_("Ajustes do VoidBR no Hyprland:\naparência, touchpad,\n"
-                             "idioma e tela de login."))
+        sobre.set_comments(_("Ajustes do VoidBR no Hyprland:\njanelas, barra em ilha, aparência,\n"
+                             "papel de parede, teclado, áreas de trabalho,\nidioma e tela de login."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -678,7 +1586,7 @@ def main():
         print(f"voidbr-hyprland-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print(_("Uso: voidbr-hyprland-tweaks [--aba aparencia|touchpad|regiao|login]"))
+        print(_("Uso: voidbr-hyprland-tweaks [--aba janelas|barra|aparencia|papel|teclado|areas|regiao|login]"))
         return 0
     aba = None
     if "--aba" in args:
