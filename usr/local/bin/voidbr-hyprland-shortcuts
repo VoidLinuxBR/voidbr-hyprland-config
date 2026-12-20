@@ -172,6 +172,7 @@ class Win(Gtk.ApplicationWindow):
         self.set_child(root)
 
         ctrl = Gtk.EventControllerKey()
+        ctrl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         ctrl.connect("key-pressed", self.on_key)
         self.add_controller(ctrl)
 
