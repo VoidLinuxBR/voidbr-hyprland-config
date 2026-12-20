@@ -54,7 +54,8 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("nm-applet")
    hl.exec_cmd("wl-paste --type text --watch cliphist store")
    hl.exec_cmd("wl-paste --type image --watch cliphist store")
-   hl.exec_cmd("hyprpaper")
+   -- papel de parede: começa no conceptual_eagle e, após 60 s, passa a trocar pela pasta
+   hl.exec_cmd("/usr/local/bin/voidbr-hyprland-change-wallpaper --inicio")
    hl.exec_cmd("xdg-user-dirs-update")
    -- oferece renomear as pastas (Documentos, Imagens...) quando o idioma muda
    hl.exec_cmd("xdg-user-dirs-gtk-update")
