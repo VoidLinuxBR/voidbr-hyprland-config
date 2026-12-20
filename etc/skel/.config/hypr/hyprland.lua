@@ -52,6 +52,8 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("pipewire")
    hl.exec_cmd("waybar")
    hl.exec_cmd("nm-applet")
+   -- agente polkit (janela da senha de administrador: pkexec, Tweaks, Tela de login)
+   hl.exec_cmd("/usr/libexec/polkit-mate-authentication-agent-1")
    hl.exec_cmd("wl-paste --type text --watch cliphist store")
    hl.exec_cmd("wl-paste --type image --watch cliphist store")
    -- papel de parede: começa no conceptual_eagle e, após 60 s, passa a trocar pela pasta
